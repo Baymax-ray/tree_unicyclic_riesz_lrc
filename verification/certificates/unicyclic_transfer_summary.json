@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "scope": {
+    "unlabeled_connected_unicyclic_cores_through_vertices": 5,
+    "unicyclic_core_count": 8,
+    "all_unlabeled_simple_cores_through_vertices": 4,
+    "balanced_base_core_count": 18
+  },
+  "checks": {
+    "coefficient_variance_equals_deletion_ratio": 8,
+    "rho_equals_triangle_count_minus_open_wedges": 8,
+    "closed_triangle_wedge_identity": 8,
+    "cycle_transfer_A_R_equals_direct_flow": 8,
+    "balanced_base_distinctness_and_complete_ternary_histogram": 18,
+    "triangle_three_boundary_endpoint_formula": 58,
+    "failed_local_invariant_regressions": 3
+  },
+  "unicyclic_summary": {
+    "cycle_length_counts": {
+      "3": 5,
+      "4": 2,
+      "5": 1
+    },
+    "minimum_open_wedge_expectation_sum": "0",
+    "maximum_rho": "58/11"
+  },
+  "balanced_base_summary": {
+    "maximum_speed_count": 10,
+    "total_exact_relations_across_checked_cores": 482
+  },
+  "triangle_three_boundary_summary": {
+    "endpoint_checks": 58,
+    "minimum_128_times_slack_by_category": {
+      "AAA": "0",
+      "AAL": "24",
+      "AAN": "32",
+      "ALL": "69/2",
+      "ALN": "45",
+      "ANN": "166/3",
+      "LLL": "261/8",
+      "LLN": "44",
+      "LNN": "87/2",
+      "NNN": "30"
+    }
+  },
+  "obstruction_regression_summary": {
+    "simplicial_leaf_extension": {
+      "old_rho": "205/109",
+      "extended_rho": "460/159",
+      "rho_increment": "17545/17331",
+      "old_total_exponent_variance": "702/109",
+      "extended_total_exponent_variance": "2527/318",
+      "total_exponent_variance_increment": "52207/34662",
+      "excess_over_three_halves": "107/17331",
+      "correction": "The exact excess is 107/17331, not 107/34662."
+    },
+    "negative_nonedge_groups": {
+      "triangle_with_length_two_tail": "-1/11",
+      "four_cycle_with_one_leaf": "-1/4"
+    }
+  },
+  "limitations": [
+    "Finite exact checks do not prove open-wedge positivity for arbitrary unicyclic cores.",
+    "The balanced-base audit is exhaustive only for the reported small-core range."
+  ]
+}

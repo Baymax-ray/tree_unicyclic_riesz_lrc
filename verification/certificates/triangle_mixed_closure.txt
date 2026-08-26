@@ -1,0 +1,147 @@
+{
+  "verifier": "verify_triangle_mixed_closure.py",
+  "arithmetic": "fractions.Fraction; exact interpolation and exhaustive finite residual",
+  "charge_comparison": {
+    "exact_grid_checks": 9216,
+    "identity": "C_i=D_i-(a_i+1)A+(k_i-1)E[W/(1+X_i)]"
+  },
+  "positive_plus_local_cone": "For k>=1, -(a+13/4)A <= D <= (a+5/4)A; for k=0, D <= (2a+4)A, on the full conditional W cone.",
+  "single_zero_plus_lemma": {
+    "identity_grid": 36,
+    "concavity_coefficient": "-a(a+2)(a+3) in 16*N",
+    "endpoint_families": 3,
+    "diagonal_discriminant_bernstein": [
+      "-284",
+      "-579/2",
+      "-4633/16",
+      "-45737/160",
+      "-89503/320",
+      "-69659/256",
+      "-270191/1024"
+    ],
+    "conclusion": "For plus count zero, D_i <= H+a_i*A."
+  },
+  "double_zero_plus_lemma": {
+    "identity_grid": 48,
+    "positive_form": "3(a-b)^2+6(a^2+b^2)+24(a+b)+54",
+    "conclusion": "If two coordinates have plus count zero, D_j+D_l <= H+(a_j+a_l)A."
+  },
+  "analytic_tail_thresholds": {
+    "full_mask": "M+K>=18",
+    "two_selected_unselected_positive": "M+K>=19",
+    "two_selected_unselected_zero": "M+K>=27",
+    "one_selected_two_unselected_positive": "M+K>=20",
+    "one_selected_exactly_one_unselected_zero": "M+K>=28",
+    "one_selected_two_unselected_zero": "M+K>=24"
+  },
+  "finite_residual": [
+    {
+      "mask": "100",
+      "states_checked": 250957,
+      "comparison_checks": 250957,
+      "residual_by_tail_case": {
+        "double zero-plus lemma": 12145,
+        "one positive local D bound plus single zero-plus lemma": 215118,
+        "two positive local D bounds": 23694
+      },
+      "minimum_Q": "2773/3920",
+      "minimum_Q_state": {
+        "minus": [
+          12,
+          5,
+          5
+        ],
+        "plus": [
+          1,
+          0,
+          0
+        ]
+      },
+      "minimum_Q_over_A": "169/19",
+      "minimum_ratio_state": {
+        "minus": [
+          9,
+          0,
+          0
+        ],
+        "plus": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "mask": "110",
+      "states_checked": 101640,
+      "comparison_checks": 101640,
+      "residual_by_tail_case": {
+        "single zero-plus lemma": 87108,
+        "positive local D bound": 14532
+      },
+      "minimum_Q": "31909/33124",
+      "minimum_Q_state": {
+        "minus": [
+          10,
+          10,
+          4
+        ],
+        "plus": [
+          1,
+          1,
+          0
+        ]
+      },
+      "minimum_Q_over_A": "7361/886",
+      "minimum_ratio_state": {
+        "minus": [
+          3,
+          4,
+          2
+        ],
+        "plus": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "mask": "111",
+      "states_checked": 8400,
+      "comparison_checks": 8400,
+      "residual_by_tail_case": {
+        "H>=4A": 8400
+      },
+      "minimum_Q": "459/392",
+      "minimum_Q_state": {
+        "minus": [
+          3,
+          3,
+          3
+        ],
+        "plus": [
+          1,
+          1,
+          1
+        ]
+      },
+      "minimum_Q_over_A": "17/3",
+      "minimum_ratio_state": {
+        "minus": [
+          3,
+          3,
+          3
+        ],
+        "plus": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "theorem": "For every nonzero minus vector a, every effective plus vector k, and every admissible Boolean extreme mask, the generalized atom is nonnegative.  The previously proved M<=8 theorem and this M>=9 closure cover all sizes.",
+  "status": "PASS_TRIANGLE_MIXED_CLOSURE"
+}
+PASS_TRIANGLE_MIXED_CLOSURE

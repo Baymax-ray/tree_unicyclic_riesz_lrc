@@ -1,0 +1,126 @@
+{
+  "graph_polynomial_identity_checks_through_s6": 37,
+  "max_m": 13,
+  "per_m": [
+    {
+      "bound_R_le_mA": true,
+      "m": 1,
+      "maximum_R_over_A": "1",
+      "minimum_A_over_D": "1/4",
+      "minimum_mA_minus_R": "0",
+      "strict_lrc_riesz_certificate": false,
+      "tree_count": 1
+    },
+    {
+      "bound_R_le_mA": true,
+      "m": 2,
+      "maximum_R_over_A": "8/5",
+      "minimum_A_over_D": "5/33",
+      "minimum_mA_minus_R": "1/4",
+      "strict_lrc_riesz_certificate": false,
+      "tree_count": 1
+    },
+    {
+      "bound_R_le_mA": true,
+      "m": 3,
+      "maximum_R_over_A": "19/8",
+      "minimum_A_over_D": "8/75",
+      "minimum_mA_minus_R": "5/16",
+      "strict_lrc_riesz_certificate": false,
+      "tree_count": 2
+    },
+    {
+      "bound_R_le_mA": true,
+      "m": 4,
+      "maximum_R_over_A": "40/13",
+      "minimum_A_over_D": "13/157",
+      "minimum_mA_minus_R": "3/8",
+      "strict_lrc_riesz_certificate": false,
+      "tree_count": 4
+    },
+    {
+      "bound_R_le_mA": true,
+      "m": 5,
+      "maximum_R_over_A": "80/21",
+      "minimum_A_over_D": "21/311",
+      "minimum_mA_minus_R": "25/64",
+      "strict_lrc_riesz_certificate": false,
+      "tree_count": 9
+    },
+    {
+      "bound_R_le_mA": true,
+      "m": 6,
+      "maximum_R_over_A": "77/17",
+      "minimum_A_over_D": "17/298",
+      "minimum_mA_minus_R": "25/64",
+      "strict_lrc_riesz_certificate": false,
+      "tree_count": 20
+    },
+    {
+      "bound_R_le_mA": true,
+      "m": 7,
+      "maximum_R_over_A": "289/55",
+      "minimum_A_over_D": "55/1114",
+      "minimum_mA_minus_R": "3/8",
+      "strict_lrc_riesz_certificate": false,
+      "tree_count": 48
+    },
+    {
+      "bound_R_le_mA": true,
+      "m": 8,
+      "maximum_R_over_A": "532/89",
+      "minimum_A_over_D": "89/2045",
+      "minimum_mA_minus_R": "45/128",
+      "strict_lrc_riesz_certificate": false,
+      "tree_count": 115
+    },
+    {
+      "bound_R_le_mA": true,
+      "m": 9,
+      "maximum_R_over_A": "965/144",
+      "minimum_A_over_D": "144/3701",
+      "minimum_mA_minus_R": "331/1024",
+      "strict_lrc_riesz_certificate": false,
+      "tree_count": 286
+    },
+    {
+      "bound_R_le_mA": true,
+      "m": 10,
+      "maximum_R_over_A": "1730/233",
+      "minimum_A_over_D": "233/6623",
+      "minimum_mA_minus_R": "75/256",
+      "strict_lrc_riesz_certificate": false,
+      "tree_count": 719
+    },
+    {
+      "bound_R_le_mA": true,
+      "m": 11,
+      "maximum_R_over_A": "3072/377",
+      "minimum_A_over_D": "377/11743",
+      "minimum_mA_minus_R": "1075/4096",
+      "strict_lrc_riesz_certificate": false,
+      "tree_count": 1842
+    },
+    {
+      "bound_R_le_mA": true,
+      "m": 12,
+      "maximum_R_over_A": "2706/305",
+      "minimum_A_over_D": "305/10331",
+      "minimum_mA_minus_R": "477/2048",
+      "strict_lrc_riesz_certificate": true,
+      "tree_count": 4766
+    },
+    {
+      "bound_R_le_mA": true,
+      "m": 13,
+      "maximum_R_over_A": "451/47",
+      "minimum_A_over_D": "47/1720",
+      "minimum_mA_minus_R": "105/512",
+      "strict_lrc_riesz_certificate": true,
+      "tree_count": 12486
+    }
+  ],
+  "scope": "Finite exact regression verification. The inequality R(T) <= |T| A(T) is proved symbolically in the manuscript; enumeration supplies only the two stated finite certificate thresholds.",
+  "status": "PASS",
+  "total_unlabeled_rooted_trees": 20299
+}

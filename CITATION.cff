@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this manuscript or its verification package, please cite it as below."
+title: "Riesz-Product Inequalities for Tree and Unicyclic Signed-Relation Systems, with Applications to the Lonely Runner Conjecture"
+type: article
+authors:
+  - family-names: Fang
+    given-names: Jiarui
+    affiliation: Boston University
+    email: baymin@bu.edu
+    orcid: "https://orcid.org/0009-0006-9100-0445"
+license: CC-BY-4.0
+version: 1.0.0
+date-released: 2026-08-26
+keywords:
+  - Lonely Runner Conjecture
+  - Riesz products
+  - signed relations
+  - rooted trees
+  - unicyclic graphs
+  - exact verification
+preferred-citation:
+  type: article
+  title: "Riesz-Product Inequalities for Tree and Unicyclic Signed-Relation Systems, with Applications to the Lonely Runner Conjecture"
+  authors:
+    - family-names: Fang
+      given-names: Jiarui
+      orcid: "https://orcid.org/0009-0006-9100-0445"
+  year: 2026

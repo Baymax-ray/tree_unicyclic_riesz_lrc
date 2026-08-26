@@ -1,0 +1,792 @@
+{
+  "verifier": "verify_triangle_boundary.py",
+  "arithmetic": "exact fractions.Fraction",
+  "trilinear_reduction": {
+    "status": "PASS",
+    "monomial_triples_checked": 64,
+    "degrees_per_bag": "0..3",
+    "value_kernel_terms": 60,
+    "radial_kernel_terms": 60
+  },
+  "corner_enumeration": {
+    "status": "PASS",
+    "type_order": [
+      "minus",
+      "one_third",
+      "plus",
+      "leaf"
+    ],
+    "max_total_components": 7,
+    "canonical_configurations_checked": 9045,
+    "distinct_local_bags_cached": 330,
+    "minima": [
+      {
+        "total_components": 0,
+        "minimum_slack": "0",
+        "canonical_minimizer": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "canonical_configurations_at_minimum": 1
+      },
+      {
+        "total_components": 1,
+        "minimum_slack": "3/16",
+        "canonical_minimizer": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "canonical_configurations_at_minimum": 1
+      },
+      {
+        "total_components": 2,
+        "minimum_slack": "69/256",
+        "canonical_minimizer": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "canonical_configurations_at_minimum": 1
+      },
+      {
+        "total_components": 3,
+        "minimum_slack": "15/64",
+        "canonical_minimizer": [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ]
+        ],
+        "canonical_configurations_at_minimum": 1
+      },
+      {
+        "total_components": 4,
+        "minimum_slack": "71/256",
+        "canonical_minimizer": [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ]
+        ],
+        "canonical_configurations_at_minimum": 1
+      },
+      {
+        "total_components": 5,
+        "minimum_slack": "145/512",
+        "canonical_minimizer": [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            0
+          ]
+        ],
+        "canonical_configurations_at_minimum": 1
+      },
+      {
+        "total_components": 6,
+        "minimum_slack": "313/1024",
+        "canonical_minimizer": [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            2
+          ]
+        ],
+        "canonical_configurations_at_minimum": 1
+      },
+      {
+        "total_components": 7,
+        "minimum_slack": "69/256",
+        "canonical_minimizer": [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            0
+          ]
+        ],
+        "canonical_configurations_at_minimum": 1
+      }
+    ]
+  },
+  "pure_endpoint_families": {
+    "status": "PASS",
+    "exact_interpolation_grid": "0..6 in each multiplicity",
+    "grid_triples_checked_per_family": 343,
+    "per_variable_degree_bound": 6,
+    "minus_identity": "normalized_slack = 3*P_minus/prod_v((v+2)(v+3))",
+    "minus_polynomial": "2*s^2*p-p^2-9*s*r + 6*s^3-5*s*p-12*r + 30*s^2-27*p+36*s",
+    "plus_identity": "normalized_slack = 45*P_plus/prod_v((v+2)(v+3))",
+    "plus_polynomial": "s^2*p+p^2-10*s*r + s^3+4*s*p-36*r + 5*(s^2-p)+3*s",
+    "variables": "s=a+b+c, p=ab+ac+bc, r=abc",
+    "positivity": "strict for a+b+c>0"
+  },
+  "plus_leaf_family": {
+    "status": "PASS",
+    "types": [
+      "plus",
+      "leaf"
+    ],
+    "binomial_state_identity": "P=E[y^(c+J)], N=E[(2(c+J)+2J-d)y^(c+J)], J~Bin(d,1/2)",
+    "local_bags_checked": 136,
+    "maximum_local_bag_size": 15,
+    "global_identity_maximum_total": 7,
+    "global_identity_configurations_checked": 348,
+    "boolean_sbp_compositions_checked": 1716,
+    "exceptional_atom": "T((1,1,1),(1,1,1))=-9/128",
+    "amortizing_atoms": [
+      "T((2,1,1),(2,1,1))=9/128",
+      "T((1,0,0),(1,0,0))=3/8"
+    ],
+    "exhaustive_maximum_total": 15,
+    "exhaustive_canonical_configurations_checked": 9651,
+    "minima": [
+      {
+        "total_components": 0,
+        "minimum_slack": "0",
+        "canonical_minimizer": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "total_components": 1,
+        "minimum_slack": "3/16",
+        "canonical_minimizer": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "total_components": 2,
+        "minimum_slack": "69/256",
+        "canonical_minimizer": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "total_components": 3,
+        "minimum_slack": "15/64",
+        "canonical_minimizer": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "total_components": 4,
+        "minimum_slack": "71/256",
+        "canonical_minimizer": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "total_components": 5,
+        "minimum_slack": "625/2048",
+        "canonical_minimizer": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "total_components": 6,
+        "minimum_slack": "1287/4096",
+        "canonical_minimizer": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "total_components": 7,
+        "minimum_slack": "1455/4096",
+        "canonical_minimizer": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      {
+        "total_components": 8,
+        "minimum_slack": "1633/4096",
+        "canonical_minimizer": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      {
+        "total_components": 9,
+        "minimum_slack": "29307/65536",
+        "canonical_minimizer": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "total_components": 10,
+        "minimum_slack": "272259/524288",
+        "canonical_minimizer": [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "total_components": 11,
+        "minimum_slack": "2531079/4194304",
+        "canonical_minimizer": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "total_components": 12,
+        "minimum_slack": "1420659/2097152",
+        "canonical_minimizer": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      {
+        "total_components": 13,
+        "minimum_slack": "25829109/33554432",
+        "canonical_minimizer": [
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      {
+        "total_components": 14,
+        "minimum_slack": "940088061/1073741824",
+        "canonical_minimizer": [
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      {
+        "total_components": 15,
+        "minimum_slack": "8555882985/8589934592",
+        "canonical_minimizer": [
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            5
+          ]
+        ]
+      }
+    ]
+  },
+  "plus_leaf_atom_cone": {
+    "status": "PASS",
+    "box_corner_masks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "positive_coefficient_certificate_metadata": [
+      [
+        48,
+        5,
+        2324,
+        204,
+        23325
+      ],
+      [
+        52,
+        10,
+        3510,
+        168,
+        40560
+      ],
+      [
+        55,
+        15,
+        2604,
+        36,
+        38675
+      ],
+      [
+        80,
+        30,
+        17484,
+        126,
+        315840
+      ],
+      [
+        75,
+        15,
+        26897,
+        1500,
+        372270
+      ],
+      [
+        70,
+        10,
+        10382,
+        48,
+        119550
+      ],
+      [
+        105,
+        60,
+        537024,
+        47250,
+        7602840
+      ],
+      [
+        25,
+        30,
+        32238,
+        7200,
+        235620
+      ]
+    ],
+    "full_corner_tail_polynomial": "45z^4+462z^3+1386z^2+1617z+540",
+    "unique_negative_corner": "N_full(1,1,1)=-108",
+    "unique_negative_atom": "T((1,1,1),(1,1,1))=-9/128",
+    "amortization_count_checks": 512
+  },
+  "diagonal_plus_minus_family": {
+    "status": "PASS",
+    "normalization": "divide each bag state by its g_0 coordinate",
+    "exact_grid": "0..20 for both minus and plus multiplicities",
+    "pairs_checked": 441,
+    "identity": "S=3(2a+3)(2c+1)(20a^2c+9a^2+8ac^2+36ac+12a+15c^2+15c)/((a+c+2)^3(a+c+3)^2)",
+    "equality": "a=c=0 only"
+  },
+  "arbitrary_plus_minus_jacobi_subcone": {
+    "status": "PASS",
+    "wedge_identity": "W=sum_cyclic((x-y)^2*(1-z^2))/2",
+    "jacobi_stein_identity": "4W-sum_i(1+x_i)*partial_i(W)=sum_cyclic((x-y)^2*(1+z))",
+    "finite_residue": "one minus component and 1<=K<=5",
+    "finite_residue_configurations_checked": 22,
+    "finite_residue_minima": [
+      {
+        "total_components": 1,
+        "minimum_normalized_slack": "1/2",
+        "canonical_minimizer": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "total_components": 2,
+        "minimum_normalized_slack": "21/16",
+        "canonical_minimizer": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "total_components": 3,
+        "minimum_normalized_slack": "29/12",
+        "canonical_minimizer": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "total_components": 4,
+        "minimum_normalized_slack": "23/8",
+        "canonical_minimizer": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "total_components": 5,
+        "minimum_normalized_slack": "145/48",
+        "canonical_minimizer": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    ],
+    "large_parameter_condition": "K+3*A_minus>=9"
+  },
+  "endpoint_redundancy": {
+    "status": "PASS",
+    "identity": "(h_one_third,e_one_third)=(h_minus,e_minus)/9+8(h_leaf,e_leaf)/9",
+    "consequence": "separate affinity in every component removes the one_third endpoint; three triangle bags require only the nine (-,+,leaf) multiplicities"
+  },
+  "obstructions": {
+    "status": "PASS",
+    "local_toeplitz_psd_failure": {
+      "one_leaf_post_stein_moments": [
+        "3/16",
+        "7/64",
+        "-5/32"
+      ],
+      "determinant": "-407/65536"
+    },
+    "scalar_insertion_monotonicity_failure": {
+      "before_configuration": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "after_configuration": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "before_slack": "15/32",
+      "after_slack": "29/64",
+      "change": "-1/64"
+    }
+  },
+  "overall_status": "PASS"
+}

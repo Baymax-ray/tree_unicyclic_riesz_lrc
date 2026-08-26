@@ -1,0 +1,296 @@
+{
+  "single_zero_plus": {
+    "identity_grid_points": 80,
+    "degree_bounds": [
+      3,
+      2,
+      2
+    ],
+    "concave_r2_coefficient": "-a(a+2)(a+3)/8",
+    "equal_boundary_discriminant_upper": "-201863/1024",
+    "conclusion": "D_j <= H+a_j*A whenever the j-th plus count is zero"
+  },
+  "double_zero_plus": {
+    "identity_grid_points": 125,
+    "degree_bounds": [
+      3,
+      3,
+      2
+    ],
+    "constant_decomposition": "6(a^2+b^2)+3(a-b)^2+24a+24b+54",
+    "conclusion": "D_j+D_l <= H+(a_j+a_l)*A when both plus counts are zero"
+  },
+  "finite_residuals": [
+    {
+      "case": "full mask",
+      "unselected": [],
+      "positive_plus_support": [
+        0,
+        1,
+        2
+      ],
+      "analytic_tail_starts_at_total": 18,
+      "states": 8400,
+      "combinatorial_expected_states": 8400,
+      "support_orbit_multiplicity": 1,
+      "labeled_states_covered": 8400,
+      "minimum": "459/392",
+      "argmin": {
+        "minus": [
+          3,
+          3,
+          3
+        ],
+        "plus": [
+          1,
+          1,
+          1
+        ]
+      },
+      "edge_master_minimum": "-101/1584",
+      "edge_master_argmin": {
+        "minus": [
+          0,
+          8,
+          1
+        ],
+        "plus": [
+          1,
+          1,
+          2
+        ]
+      },
+      "negative_edge_masters": 91,
+      "independent_master_crosschecks": 4
+    },
+    {
+      "case": "two selected, unselected plus positive",
+      "unselected": [
+        2
+      ],
+      "positive_plus_support": [
+        0,
+        1,
+        2
+      ],
+      "analytic_tail_starts_at_total": 19,
+      "states": 14532,
+      "combinatorial_expected_states": 14532,
+      "support_orbit_multiplicity": 1,
+      "labeled_states_covered": 14532,
+      "minimum": "6793/4032",
+      "argmin": {
+        "minus": [
+          5,
+          6,
+          4
+        ],
+        "plus": [
+          1,
+          1,
+          1
+        ]
+      },
+      "edge_master_minimum": "89/990",
+      "edge_master_argmin": {
+        "minus": [
+          7,
+          2,
+          0
+        ],
+        "plus": [
+          1,
+          2,
+          1
+        ]
+      },
+      "negative_edge_masters": 0,
+      "independent_master_crosschecks": 4
+    },
+    {
+      "case": "two selected, unselected plus zero",
+      "unselected": [
+        2
+      ],
+      "positive_plus_support": [
+        0,
+        1
+      ],
+      "analytic_tail_starts_at_total": 27,
+      "states": 87108,
+      "combinatorial_expected_states": 87108,
+      "support_orbit_multiplicity": 1,
+      "labeled_states_covered": 87108,
+      "minimum": "31909/33124",
+      "argmin": {
+        "minus": [
+          10,
+          10,
+          4
+        ],
+        "plus": [
+          1,
+          1,
+          0
+        ]
+      },
+      "edge_master_minimum": "353/896",
+      "edge_master_argmin": {
+        "minus": [
+          4,
+          5,
+          0
+        ],
+        "plus": [
+          1,
+          1,
+          0
+        ]
+      },
+      "negative_edge_masters": 0,
+      "independent_master_crosschecks": 4
+    },
+    {
+      "case": "one selected, both unselected plus positive",
+      "unselected": [
+        1,
+        2
+      ],
+      "positive_plus_support": [
+        0,
+        1,
+        2
+      ],
+      "analytic_tail_starts_at_total": 20,
+      "states": 23694,
+      "combinatorial_expected_states": 23694,
+      "support_orbit_multiplicity": 1,
+      "labeled_states_covered": 23694,
+      "minimum": "157/72",
+      "argmin": {
+        "minus": [
+          6,
+          5,
+          5
+        ],
+        "plus": [
+          1,
+          1,
+          1
+        ]
+      },
+      "edge_master_minimum": "49/104",
+      "edge_master_argmin": {
+        "minus": [
+          9,
+          0,
+          0
+        ],
+        "plus": [
+          1,
+          1,
+          1
+        ]
+      },
+      "negative_edge_masters": 0,
+      "independent_master_crosschecks": 4
+    },
+    {
+      "case": "one selected, exactly one unselected plus positive",
+      "unselected": [
+        1,
+        2
+      ],
+      "positive_plus_support": [
+        0,
+        1
+      ],
+      "analytic_tail_starts_at_total": 28,
+      "states": 107559,
+      "combinatorial_expected_states": 107559,
+      "support_orbit_multiplicity": 2,
+      "labeled_states_covered": 215118,
+      "minimum": "204677/174720",
+      "argmin": {
+        "minus": [
+          12,
+          9,
+          4
+        ],
+        "plus": [
+          1,
+          1,
+          0
+        ]
+      },
+      "edge_master_minimum": "131/176",
+      "edge_master_argmin": {
+        "minus": [
+          8,
+          1,
+          0
+        ],
+        "plus": [
+          1,
+          1,
+          0
+        ]
+      },
+      "negative_edge_masters": 0,
+      "independent_master_crosschecks": 4
+    },
+    {
+      "case": "one selected, both unselected plus zero",
+      "unselected": [
+        1,
+        2
+      ],
+      "positive_plus_support": [
+        0
+      ],
+      "analytic_tail_starts_at_total": 24,
+      "states": 12145,
+      "combinatorial_expected_states": 12145,
+      "support_orbit_multiplicity": 1,
+      "labeled_states_covered": 12145,
+      "minimum": "2773/3920",
+      "argmin": {
+        "minus": [
+          12,
+          5,
+          5
+        ],
+        "plus": [
+          1,
+          0,
+          0
+        ]
+      },
+      "edge_master_minimum": "51/104",
+      "edge_master_argmin": {
+        "minus": [
+          9,
+          0,
+          0
+        ],
+        "plus": [
+          1,
+          0,
+          0
+        ]
+      },
+      "negative_edge_masters": 0,
+      "independent_master_crosschecks": 4
+    }
+  ],
+  "tail_coefficients": {
+    "J0": "(M+C)/3-6; total >= 18",
+    "J1_positive": "(M+C)/3-25/4; total >= 19",
+    "J1_zero": "(M+C)/3-9; total >= 27",
+    "J2_both_positive": "(M+C)/3-13/2; total >= 20",
+    "J2_one_zero": "(M+C)/3-37/4; total >= 28",
+    "J2_both_zero": "(M+C)/3-8; total >= 24"
+  },
+  "status": "PASS_TRIANGLE_MIXED_CLOSURE_INDEPENDENT"
+}
+PASS_TRIANGLE_MIXED_CLOSURE_INDEPENDENT

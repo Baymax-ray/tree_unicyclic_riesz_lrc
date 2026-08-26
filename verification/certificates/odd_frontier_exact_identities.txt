@@ -1,0 +1,6 @@
+odd_gauge_words=3
+coefficient_diagonal_telescope_checks=60
+false_monotone_labels=((1, 2, False), (0, 5, True), (0, 1, True), (4, 0, False), (3, 0, False))
+false_monotone_ratios=(Fraction(733, 1046), Fraction(1281193, 172590), Fraction(34042523, 4659930))
+R1_minus_R2=274844/2329965
+PASS_ODD_CYCLE_FRONTIER_IDENTITIES

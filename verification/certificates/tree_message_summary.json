@@ -1,0 +1,14 @@
+{
+  "beta_formula_checks": 15378,
+  "beta_parameter_max": 12,
+  "extreme_cone_multisets_checked": 14640,
+  "extreme_type_count_max": 10,
+  "minimum_extreme_kappa_minus": "0",
+  "minimum_extreme_kappa_plus": "0",
+  "minimum_nonleaf_eta_endpoint": "0",
+  "minimum_nonleaf_kappa_endpoint": "0",
+  "rooted_tree_max_m": 13,
+  "rooted_trees_checked": 20299,
+  "scope": "Finite exact regression checks for the symbolic proof in the manuscript; the finite ranges do not replace the unbounded beta sign argument.",
+  "status": "PASS"
+}

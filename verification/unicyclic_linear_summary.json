@@ -1,0 +1,62 @@
+{
+  "additive_bag_cone": {
+    "bag_size_component_identities_checked": 2197,
+    "endpoint_pairs_checked": 169,
+    "only_singular_pair": "(0, 0)",
+    "per_bag_saving": "(11/6)-sqrt(2)",
+    "refined_coefficient": "s_i+(11/6)*n_i-(11/6-sqrt(2))"
+  },
+  "arithmetic": "exact integers, Fraction, and Q(sqrt(2))",
+  "bag_cone_17_over_6": {
+    "endpoint_pairs_checked": 169,
+    "smallest_first_minor": "77/78",
+    "smallest_second_minor": "225425/397488",
+    "smallest_third_minor": "1578125/325542672"
+  },
+  "balanced_power_lrc_threshold": {
+    "corresponding_speed_count": 54,
+    "first_integer_core_size_certified_by_this_comparison": 27,
+    "margin_at_26": "(39)+(-60)*sqrt(2)",
+    "margin_at_27": "(145)+(-60)*sqrt(2)"
+  },
+  "global_bound": {
+    "rho_upper_bound": "(7/2)*s-(3/2-sqrt(2))*cycle_length-(5/2)*excess_branch_vertices",
+    "uniform_constant": "7/2"
+  },
+  "refined_global_bookkeeping": {
+    "bag_total": "s+(11/6)*(s-Delta)-(11/6-sqrt(2))*ell",
+    "combined_bound": "(7/2)*s-(3/2-sqrt(2))*ell-(5/2)*Delta",
+    "edge_total": "(2/3)*(s-Delta)+(1/3)*ell",
+    "parameter_triples_checked": 161700
+  },
+  "scope": "finite audit of proof identities; the all-size theorem is proved in the accompanying manuscript",
+  "sharp_one_site_edge": {
+    "endpoint_pairs_checked": 169,
+    "sharp_one_site_factor": "2+sqrt(2)",
+    "square_boundary_cases_a_zero": 13
+  },
+  "sharp_symmetric_edge_charge": {
+    "conclusion": "edge radial ratio <= (n_left+n_right+1)/3",
+    "endpoint_pairs_checked": 144,
+    "equality_cases": "[(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 7), (8, 8), (9, 9), (10, 10), (11, 11), (12, 12)]",
+    "smallest_positive_cross_difference": "33"
+  },
+  "small_graph_atlas": {
+    "connected_simple_unicyclic_graphs_checked": 21,
+    "maximum_rho": "107/18",
+    "maximum_vertices": 6,
+    "one_maximizer_graph6": "EJe?"
+  },
+  "status": "PASS",
+  "transfer_split": {
+    "lengths_checked": 8
+  },
+  "triangle_one_decorated_vertex": {
+    "beta_ratio_targets_checked": 600,
+    "beta_recurrences_checked": 600,
+    "endpoint_compositions_checked": 1820,
+    "induction_excesses_checked": 144,
+    "only_zero_slack_case": "(0, 0, 0, 0)",
+    "smallest_positive_slack": "3/16"
+  }
+}

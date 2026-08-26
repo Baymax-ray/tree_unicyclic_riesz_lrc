@@ -1,0 +1,9 @@
+raw_atom_transfer_checks=84
+empty_run_recurrence_checks=315
+bad_pair_checks=4
+bad_triple_checks=8
+newton_certificate_families=73
+newton_nonzero_coefficients=595
+newton_max_bidegree=(3,4)
+newton_coefficient_range=[12/5,41568]
+PASS_EVEN_CYCLE_SHARP_BOUNDARY
