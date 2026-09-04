@@ -1,6 +1,6 @@
 # Targeted novelty and bibliography audit
 
-Audit date: 26 August 2026.
+Original audit: 26 August 2026. Targeted literature-status update: 3 September 2026.
 
 ## Scope
 
@@ -29,3 +29,20 @@ No checked source states, or directly implies, any of the following precise resu
 The adjacent sources supply established languages and tools, not these sign theorems. The manuscript therefore claims only its exact statements and avoids a broad "first" or priority claim. The sharp all-unicyclic inequality, extremal classifications, and the general Lonely Runner Conjecture remain explicitly open.
 
 All bibliographic fields used in `paper/references.bib` were checked against publisher, DOI, arXiv, or journal records. Recent preprints are identified as such.
+
+## Targeted update: fourteen-runner preprint
+
+The original audit above was not rerun as an open-ended search. A specific
+new-preprint notice triggered a check of the original arXiv abstract and
+version-1 introduction for [Jaan Allikvere, *Fourteen lonely runners*](https://arxiv.org/abs/2609.02604v1),
+submitted 2 September 2026. The preprint reports a computer-assisted proof
+for fourteen runners, equivalently thirteen nonzero speeds after fixing a
+stationary runner. Its author, title, submission date, identifier, and
+stated scope were verified against that primary record.
+
+The introduction, bibliography, and top-level README now identify this as
+a reported preprint result. Its proof and computational artifacts were not
+independently audited here. It is not used as a theorem dependency. The
+fixed-runner statement neither supplies nor supersedes the four precise
+graph-structured deletion-ratio inequalities listed above, which concern
+families of unbounded size. No broader priority conclusion is drawn.

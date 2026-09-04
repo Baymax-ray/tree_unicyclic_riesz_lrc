@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Independent exact audit of the zero-plus Stein-generator closure.
 
-The script verifies the two conditional identities over exact rationals and
-exhausts the finite parameter sets left by their analytic tail bounds.  It
-does not import a stored certificate or use floating point.
+The decisive evaluator reconstructs area, slack, and derivative charges
+from ordinary Jacobi moments and the three-edge cycle kernel. It does not
+use the primary evaluator's normalized_quantities, phi, or psi. Imports
+from the primary route are used only for cross-checks, not sign decisions.
+The script also verifies the conditional identities and exhausts the finite
+parameter sets. It reads no stored sign certificate and uses no floats.
 """
 
 from __future__ import annotations
@@ -11,12 +14,11 @@ from __future__ import annotations
 import json
 from fractions import Fraction
 from functools import lru_cache
+from itertools import product
 from math import comb
 
 from triangle_master import exact_master
 from triangle_q_polynomial import exact_q
-from verify_triangle_small_atoms import normalized_quantities
-from triangle_conditional import local_moments
 from verify_triangle_boundary import weak_compositions
 
 
@@ -203,10 +205,21 @@ def verify_double_identity() -> dict[str, object]:
 
 @lru_cache(maxsize=None)
 def moment(a: int, c: int):
-    return local_moments(a, c)
+    """Ordinary moments from the beta law, independently of transfer code."""
+    n = a + c + 2
+    mean = F(c - a - 1, n)
+    variance = F((2 * c + 1) * (2 * a + 3), n * n * (n + 1))
+    return mean, mean * mean + variance, variance
 
 
-def fast_master(minus, plus, unselected):
+@lru_cache(maxsize=None)
+def independent_quantities(minus, plus):
+    """Return (A,S,H,D) using W=prod(1-x_i*x_j)-prod(1-x_i^2).
+
+    The cycle charge is -partial_z W(z;x) at z=1, with z on every
+    edge and z^3 on the second product. The slack follows from
+    4W-sum_i(1+x_i)*partial_i W = sum_cyclic (x_i-x_j)^2(1+x_k).
+    """
     moments = [moment(minus[i], plus[i]) for i in range(3)]
     pair = []
     for i, j in ((0, 1), (0, 2), (1, 2)):
@@ -221,6 +234,18 @@ def fast_master(minus, plus, unselected):
         + (1 - moments[0][1]) * pair[2]
     ) / 2
     edge = 2 * sum(pair)
+    means = [entry[0] for entry in moments]
+    seconds = [entry[1] for entry in moments]
+    cycle_charge = sum(
+        means[i] * means[j] * (1 - 2 * seconds[k])
+        for i, j, k in ((0, 1, 2), (0, 2, 1), (1, 2, 0))
+    ) + 3 * (
+        seconds[0] * seconds[1] * seconds[2]
+        + (1 - seconds[0]) * (1 - seconds[1]) * (1 - seconds[2])
+    )
+    gamma = sum(pair[index] * (1 + means[k])
+                for index, k in enumerate((2, 1, 0)))
+    slack = (2 * sum(minus) + sum(plus)) * area - cycle_charge + gamma
     derivatives = []
     for i in range(3):
         j, ell = (i + 1) % 3, (i + 2) % 3
@@ -233,6 +258,11 @@ def fast_master(minus, plus, unselected):
             + (1 - sj) * (mi - si - ml + mi * ml)
             - (mi - si) * other
         )
+    return area, slack, edge, tuple(derivatives)
+
+
+def fast_master(minus, plus, unselected):
+    area, _, edge, derivatives = independent_quantities(minus, plus)
     coefficient = (
         F(sum(minus), 3)
         + sum(minus[i] for i in unselected)
@@ -244,20 +274,7 @@ def fast_master(minus, plus, unselected):
 
 
 def fast_exact_q(minus, plus, unselected):
-    area, slack = normalized_quantities(minus, plus)
-    moments = [moment(minus[i], plus[i]) for i in range(3)]
-    derivatives = []
-    for i in range(3):
-        j, ell = (i + 1) % 3, (i + 2) % 3
-        mi, si, _ = moments[i]
-        mj, sj, _ = moments[j]
-        ml, sl, _ = moments[ell]
-        other = sj + sl - 2 * mj * ml
-        derivatives.append(
-            (1 - sl) * (mi - si - mj + mi * mj)
-            + (1 - sj) * (mi - si - ml + mi * ml)
-            - (mi - si) * other
-        )
+    area, slack, _, derivatives = independent_quantities(minus, plus)
     selected = tuple(i for i in range(3) if i not in unselected)
     return (
         slack
@@ -318,6 +335,14 @@ def finite_case(name, unselected, support, total_limit, orbit_multiplicity=1):
             )
             expected += comb(minus_total + 2, 2) * plus_count
     assert minimum is not None and checked == expected
+    # Collapse the minus-total sum by the hockey-stick identity, exactly
+    # as in the manuscript's exhaustive domain partition proposition.
+    collapsed_count = sum(
+        comb(k - 1, support_size - 1)
+        * (comb(total_limit + 2 - k, 3) - comb(11, 3))
+        for k in range(support_size, total_limit - 9)
+    )
+    assert expected == collapsed_count
     return {
         "case": name,
         "unselected": unselected,
@@ -325,6 +350,7 @@ def finite_case(name, unselected, support, total_limit, orbit_multiplicity=1):
         "analytic_tail_starts_at_total": total_limit,
         "states": checked,
         "combinatorial_expected_states": expected,
+        "closed_count_formula": collapsed_count,
         "support_orbit_multiplicity": orbit_multiplicity,
         "labeled_states_covered": orbit_multiplicity * checked,
         "minimum": str(minimum),
@@ -357,12 +383,40 @@ def verify_finite_residuals():
         ("one selected, both unselected plus zero", (1, 2), (0,), 24),
     )
     rows = [finite_case(*case) for case in cases]
+    assert sum(row["states"] for row in rows) == 253438
     assert sum(row["labeled_states_covered"] for row in rows) == 360997
     return rows
 
 
+def verify_independent_kernel():
+    # The reference import is confined to an audit, never used by the
+    # decisive evaluator above. Include zero counts and all Boolean masks.
+    from verify_triangle_small_atoms import normalized_quantities
+
+    states = 0
+    masks = 0
+    for minus in product(range(3), repeat=3):
+        for plus in product(range(3), repeat=3):
+            assert independent_quantities(minus, plus)[:2] == normalized_quantities(minus, plus)
+            states += 1
+            for mask in product((0, 1), repeat=3):
+                if any(mask[i] and not plus[i] for i in range(3)):
+                    continue
+                unselected = tuple(i for i in range(3) if not mask[i])
+                assert fast_exact_q(minus, plus, unselected) == exact_q(minus, plus, mask)
+                masks += 1
+    assert states == 729 and masks == 3375
+    return {
+        "area_slack_states": states, "Q_crosschecks": masks,
+        "decisive_evaluator": "ordinary moments, cycle kernel, and direct derivatives",
+        "shared_infrastructure": "Fraction arithmetic, compositions, and analytic reductions",
+        "reference_calls": "cross-checks only; no primary area/slack in finite sign decisions",
+    }
+
+
 def main():
     report = {
+        "independent_kernel_audit": verify_independent_kernel(),
         "single_zero_plus": verify_single_identity(),
         "double_zero_plus": verify_double_identity(),
         "finite_residuals": verify_finite_residuals(),
@@ -375,6 +429,10 @@ def main():
             "J2_both_zero": "(M+C)/3-8; total >= 24",
         },
         "status": "PASS_TRIANGLE_MIXED_CLOSURE_INDEPENDENT",
+    }
+    report["residual_totals"] = {
+        "states_evaluated": sum(row["states"] for row in report["finite_residuals"]),
+        "labeled_states_covered": sum(row["labeled_states_covered"] for row in report["finite_residuals"]),
     }
     print(json.dumps(report, indent=2))
     print("PASS_TRIANGLE_MIXED_CLOSURE_INDEPENDENT")

@@ -16,6 +16,9 @@
       "plus",
       "leaf"
     ],
+    "enumerated_count_coordinates": 12,
+    "reduced_count_coordinates": 9,
+    "reduced_canonical_configurations_checked": 2134,
     "max_total_components": 7,
     "canonical_configurations_checked": 9045,
     "distinct_local_bags_cached": 330,
@@ -631,7 +634,7 @@
     "status": "PASS",
     "wedge_identity": "W=sum_cyclic((x-y)^2*(1-z^2))/2",
     "jacobi_stein_identity": "4W-sum_i(1+x_i)*partial_i(W)=sum_cyclic((x-y)^2*(1+z))",
-    "finite_residue": "one minus component and 1<=K<=5",
+    "finite_residue": "M=1,K=0..4 and M=2,K=0; K counts plus components",
     "finite_residue_configurations_checked": 22,
     "finite_residue_minima": [
       {
@@ -725,7 +728,26 @@
         ]
       }
     ],
-    "large_parameter_condition": "K+3*A_minus>=9"
+    "two_minus_zero_plus_residue": [
+      {
+        "minus": [
+          0,
+          0,
+          2
+        ],
+        "slack": "1"
+      },
+      {
+        "minus": [
+          0,
+          1,
+          1
+        ],
+        "slack": "35/48"
+      }
+    ],
+    "total_empty_mask_residue_checked": 24,
+    "large_parameter_condition": "4*M+K>=9"
   },
   "endpoint_redundancy": {
     "status": "PASS",

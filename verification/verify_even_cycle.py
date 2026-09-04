@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact verifier for the sharp arbitrary-boundary theorem on even cycles.
+"""Exact verifier for the strict coefficient-one theorem on even cycles.
 
 The proof combines Boolean summation by parts with a two-state transfer cone.
 All polynomial positivity checks use Newton coefficients, so they certify all
@@ -90,6 +90,65 @@ def local_factor(a: int, c: int) -> Fraction:
     return local_mass(a, c) * second_sine_moment / 2
 
 
+def check_local_normalization() -> int:
+    """Audit the fixed basis and odd-scalar normalization by raw expansion.
+
+    Expand P(t)=(1-t)^a(1+t)^c and integrate monomials against arcsine
+    measure. This path does not use the closed local Jacobi moments.
+    """
+    basis: Matrix = ((Fraction(1), Fraction(-1)), (Fraction(-1), Fraction(-1)))
+    inverse: Matrix = tuple(tuple(value / 2 for value in row) for row in basis)
+
+    def moment(degree: int) -> Fraction:
+        return Fraction(0) if degree % 2 else Fraction(comb(degree, degree // 2), 2**degree)
+
+    def raw(a: int, c: int) -> tuple[Matrix, Matrix, Fraction, Fraction]:
+        coefficients = [
+            sum((-1)**j * comb(a, j) * comb(c, d - j)
+                for j in range(max(0, d - c), min(a, d) + 1))
+            for d in range(a + c + 1)
+        ]
+        base = [sum(coef * moment(d + h) for d, coef in enumerate(coefficients)) for h in range(4)]
+        g = [base[h] - base[h + 1] for h in range(3)]
+        b = [
+            (1 + 2 * a + c) * g[h] - base[h + 1]
+            + sum(d * coef * (moment(d - 1 + h) - moment(d + 1 + h))
+                  for d, coef in enumerate(coefficients) if d)
+            for h in range(3)
+        ]
+        # B[f]=[[-E(t^2 f), E(t f)],[-E(t f), E(f)]].
+        transfer: Matrix = ((-g[2], g[1]), (-g[1], g[0]))
+        # The marked cycle edge retains only the first column of B[g].
+        charge: Matrix = ((-b[2] - g[2], b[1]), (-b[1] - g[1], b[0]))
+        alpha = g[2] - g[0]
+        beta = b[2] - b[0] + alpha
+        return transfer, charge, alpha, beta
+
+    checked = 0
+    for a, c in product(range(8), repeat=2):
+        transfer, charge, alpha, beta = raw(a, c)
+        factor = local_factor(a, c)
+        for selected in (False, True):
+            if selected and not c:
+                continue
+            marked, scalar = charge, beta
+            if selected:
+                predecessor, _, old_alpha, _ = raw(a, c - 1)
+                marked = add(charge, tuple(
+                    tuple(c * (transfer[i][j] - predecessor[i][j]) for j in range(2))
+                    for i in range(2)
+                ))
+                scalar += c * (alpha - old_alpha)
+            n, k, lam = local(a, c, selected)
+            for raw_matrix, normalized in ((transfer, n), (marked, k)):
+                conjugated = multiply(multiply(inverse, raw_matrix), basis)
+                assert conjugated == tuple(tuple(factor * value for value in row) for row in normalized)
+            assert alpha == -2 * factor
+            assert scalar == -2 * factor * lam
+            checked += 1
+    return checked
+
+
 def charge_product(rows: tuple[tuple[Matrix, Matrix, Fraction], ...]) -> Fraction:
     answer = Fraction(0)
     for marked in range(len(rows)):
@@ -167,6 +226,14 @@ def newton_1d(values: list[Fraction]) -> tuple[Fraction, ...]:
 
 
 def newton_2d(function, degree: int = 7) -> tuple[tuple[Fraction, ...], ...]:
+    # A priori: after multiplication by xy (unselected) or xy(y-2)
+    # (selected), N, K, and lambda are polynomials of bidegree <=(3,4).
+    # In the selected predecessor term the denominator cancels as
+    # xy(y-2)*r*N_prev = (a+c+3)*[[x(y-2),x(x+2)],
+    #                                          [y(y-2),x(y-2)]].
+    # Fixed left/right matrices and shifts preserve these bounds.
+    # Thus a 4-by-5 grid suffices; the larger grid only adds checks.
+    assert degree >= 4
     values = [[function(a, c) for c in range(degree + 1)] for a in range(degree + 1)]
     return tuple(
         tuple(
@@ -196,11 +263,13 @@ def certify_2d(label: str, function, degree: int = 7) -> tuple[str, int, Fractio
     maximum_c_degree = max(
         j for j in range(degree + 1) if any(coefficients[i][j] for i in range(degree + 1))
     )
-    assert maximum_a_degree <= 5 and maximum_c_degree <= 5
+    assert maximum_a_degree <= 3 and maximum_c_degree <= 4
     return label, len(support), min(support), max(support), maximum_a_degree, maximum_c_degree
 
 
 def certify_1d(label: str, function, degree: int = 7) -> tuple[str, int, Fraction, Fraction, int, int]:
+    # On c=0, multiplication by x clears N and K with degree at most 3.
+    assert degree >= 3
     coefficients = newton_1d([function(index) for index in range(degree + 1)])
     support = [value for value in coefficients if value]
     negatives = [value for value in support if value < 0]
@@ -208,7 +277,7 @@ def certify_1d(label: str, function, degree: int = 7) -> tuple[str, int, Fractio
     assert coefficients[-1] == 0
     assert coefficients[0] > 0
     maximum_degree = max(i for i, value in enumerate(coefficients) if value)
-    assert maximum_degree <= 5
+    assert maximum_degree <= 3
     return label, len(support), min(support), max(support), maximum_degree, 0
 
 
@@ -297,6 +366,12 @@ def matrix_certificates() -> list[tuple[str, int, Fraction, Fraction, int, int]]
 
 
 def main() -> None:
+    normalization_checks = check_local_normalization()
+    # Empty bags are not terminal states in the nonempty-bag cone lemma.
+    assert EMPTY_K == ((Fraction(-1), Fraction(9)), (Fraction(-1), Fraction(1)))
+    for a in range(5):
+        for c in range(1, 6):
+            assert local_factor(a, c - 1) / local_factor(a, c) == Fraction(a + c + 3, 2 * c + 1)
     raw_checks = 0
     test_rows = (
         ((0, 0, 0, 0), (0, 1, 2, 0)),
@@ -351,11 +426,13 @@ def main() -> None:
         triple_checks += 1
 
     certificates = matrix_certificates()
+    print(f"local_basis_and_scalar_normalization_checks={normalization_checks}")
     print(f"raw_atom_transfer_checks={raw_checks}")
     print(f"empty_run_recurrence_checks={recurrence_checks}")
     print(f"bad_pair_checks={pair_checks}")
     print(f"bad_triple_checks={triple_checks}")
     print(f"newton_certificate_families={len(certificates)}")
+    print("newton_prior_degree_bounds=(3,4); minus_only_degree_bound=3")
     print(f"newton_nonzero_coefficients={sum(row[1] for row in certificates)}")
     print(f"newton_max_bidegree=({max(row[4] for row in certificates)},{max(row[5] for row in certificates)})")
     print(f"newton_coefficient_range=[{min(row[2] for row in certificates)},{max(row[3] for row in certificates)}]")

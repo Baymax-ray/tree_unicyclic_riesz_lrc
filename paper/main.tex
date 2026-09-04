@@ -36,22 +36,36 @@
 \title[Riesz-Product Inequalities for Tree and Unicyclic Systems]{Riesz-Product Inequalities for Tree and Unicyclic Signed-Relation Systems, with Applications to the Lonely Runner Conjecture}
 
 \author{Jiarui Fang}
-\address{Boston University, Boston, Massachusetts, USA}
-\email{baymin@bu.edu}
-\thanks{ORCID: \href{https://orcid.org/0009-0006-9100-0445}{0009-0006-9100-0445}. This work is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).}
+\thanks{This work is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).}
 
-\subjclass[2020]{11J71, 05C21, 42A05, 60J20}
+\makeatletter
+\renewcommand{\@settitle}{%
+  \begin{center}
+    \baselineskip14pt\relax
+    \bfseries\@title
+  \end{center}}
+\renewcommand{\@setauthors}{%
+  \begin{center}
+    \authors\\[0.4em]
+    \small Boston University, Boston, Massachusetts, USA\\
+    Email: \href{mailto:baymin@bu.edu}{baymin@bu.edu}\\
+    ORCID: \href{https://orcid.org/0009-0006-9100-0445}{0009-0006-9100-0445}\\[0.4em]
+    September 3, 2026
+  \end{center}}
+\makeatother
+
+\subjclass[2020]{11J71, 05C21, 42A05}
 \keywords{Lonely Runner Conjecture, Riesz product, signed relation, rooted tree, unicyclic graph, transfer matrix, Jacobi measure}
 
 \begin{document}
 
 \begin{abstract}
-We study a class of one-dimensional Riesz products whose complete ternary relation lattice is encoded by a graph.  A radial derivative of the partition function is the aggregate deletion ratio relevant to a standard Riesz-product certificate for the Lonely Runner Conjecture.  For rooted-tree circuit systems we prove a sharp linear message inequality by an affine two-message recursion and an exact four-ray cone argument.  Eliminating attached branches gives a three-state transfer system on the unique cycle of a unicyclic graph.  A three-coordinate Toeplitz order for bag charges, combined with a conditional cycle-edge estimate, yields a uniform all-unicyclic bound
+We study a class of one-dimensional Riesz products whose complete ternary relation system is encoded by a graph. A normalized radial derivative of the partition function gives the excess in the aggregate deletion ratio relevant to a Riesz-product certificate for the Lonely Runner Conjecture. For rooted-tree circuit systems we prove a sharp linear message inequality by an affine two-message recursion and an exact four-ray cone argument. Eliminating attached branches gives a three-state transfer system on the unique cycle of a unicyclic graph. A three-coordinate Toeplitz order for bag charges, combined with a conditional cycle-edge estimate, yields a uniform all-unicyclic bound
 \[
  \frac{R_H}{A_H}\le \frac72|V(H)|-
  \left(\frac32-\sqrt2\right)|C(H)|-\frac52\Delta(H).
 \]
-For triangle cores we prove the sharp inequality $R_H/A_H\le |V(H)|+1$, with equality only for the bare triangle.  This theorem is computer-assisted: analytic reductions leave an exact finite residual of $360{,}997$ labeled states, checked independently by two rational-arithmetic implementations.  For arbitrary decorations of an even cycle we prove the strict sharp inequality $R_H/A_H<|V(H)|$ using Boolean summation by parts, two-state transfer cones, and finite families of all-size Newton certificates.  Balanced-power realizations convert these results into explicit families of distinct positive integer speeds satisfying the Lonely Runner bound.  These are structured families, not a proof of the general conjecture.  We finish by isolating the remaining odd, positive, full-support transfer words and derive transition-shell, odd-gauge, and exterior-square reductions.  The resulting whole-cycle Lorentz inequalities are stated explicitly as open sufficient conditions.
+For triangle cores we prove the sharp inequality $R_H/A_H\le |V(H)|+1$, with equality only for the bare triangle. This theorem is computer-assisted: analytic reductions leave an exact finite residual of $360{,}997$ labeled states, covered by two separately derived exact evaluators of the decisive atom. For arbitrary decorations of an even cycle we prove the strict inequality $R_H/A_H<|V(H)|$ using Boolean summation by parts, two-state transfer cones, and finite families of all-size Newton certificates. Balanced-power realizations convert these results into explicit families of distinct positive integer speeds satisfying the Lonely Runner bound. These are structured families, not a proof of the general conjecture. We finish by studying the positive full-support subclass of odd endpoint words through transition-shell, odd-gauge, and exterior-square identities. The corresponding whole-cycle Lorentz inequalities remain open sufficient conditions; no reduction of all odd cores to this subclass is claimed.
 \end{abstract}
 
 \maketitle
@@ -64,7 +78,14 @@ For distinct nonzero integer speeds $v_1,\dots,v_N$, the Lonely Runner Conjectur
 \]
 The problem originated in view-obstruction and Diophantine approximation \cite{Wills1967,Cusick1973} and has important flow, polyhedral, and Fourier formulations \cite{BieniaEtAl1998,Tao2018,PerarnauSerra2025}.  Recent Riesz-product work shows that additive relations among the speeds can be exploited quantitatively rather than treated only as an obstruction to independence \cite{Bedert2025}.
 
-This paper develops that idea for a graphically prescribed relation lattice.  The basic partition function is
+A recent preprint by Allikvere reports a computer-assisted proof for fourteen
+runners, or thirteen nonzero speeds after fixing a stationary runner
+\cite{Allikvere2026}. We cite this as a reported finite-runner advance, not as
+an independently verified input to our proofs. Our results instead concern
+structured speed families of unbounded cardinality.
+
+This paper develops the Riesz-product approach for a graphically prescribed
+ternary relation system. The basic partition function is
 \[
  Z_H(z)=\int_{\mathbb T^{V(H)}}
  \prod_{u\in V(H)}(1-z\cos\theta_u)
@@ -73,20 +94,37 @@ This paper develops that idea for a graphically prescribed relation lattice.  Th
 \]
 At $z=1$ put $A_H=Z_H(1)$ and $R_H=-Z_H'(1)$.  The ratio $\rho(H)=R_H/A_H$ is exactly the excess in the aggregate one-factor deletion ratio.  Graphical finite-Fourier and flow polynomials are classical objects \cite{Goodall2008}; the estimates proved here concern this particular coefficient-square/deletion observable and do not follow from the standard Tutte--Grothendieck evaluations located in that literature.
 
-The main results are as follows.
-\begin{enumerate}
-\item Every rooted-tree circuit system with $m$ tree vertices satisfies $R_T\le mA_T$ (Theorem~\ref{thm:tree}).  Its balanced-power realization has $2m+1$ distinct positive integer speeds and satisfies the Lonely Runner certificate for $m\ge12$.
-\item Every connected simple unicyclic graph $H$ with $s$ vertices, cycle length $\ell$, and branch excess $\Delta(H)$ satisfies
-\[
+The main results are summarized in Table~\ref{tab:theorems}. Here $m$ is the
+number of rooted-tree vertices, while $s$ is the number of unicyclic vertices.
+For a connected simple unicyclic graph with cycle length $\ell$ and branch
+excess $\Delta(H)$, the uniform bound is
+\begin{equation}\label{eq:introlinear}
  \rho(H)\le\frac72s-\left(\frac32-\sqrt2\right)\ell-\frac52\Delta(H)
- \tag{1.1}
-\]
-(Theorem~\ref{thm:linear}).  Its $2s$-speed balanced-power realization therefore satisfies the certificate for $s\ge27$.
-\item If the cycle is a triangle, then $\rho(H)\le s+1$, with equality only for $C_3$ (Theorem~\ref{thm:triangle}).  If the cycle has even length at least four, then $\rho(H)<s$ (Theorem~\ref{thm:even}).  The corresponding analytic Lonely Runner thresholds are respectively $s\ge15$ and $s\ge14$.
-\end{enumerate}
-The triangle and even-cycle results are exact computer-assisted theorems, with the finite/all-size certificate mechanisms described in Sections~\ref{sec:triangle} and \ref{sec:even}.  The tree theorem and (1.1) are symbolic.
+\end{equation}
+(Theorem~\ref{thm:linear}). Equality in the triangle bound holds only for the
+bare triangle. The even-cycle bound is strict; we make no claim here that
+its coefficient is optimal.
 
-The theorem boundary is important.  We do not prove the sharp inequality for all unicyclic graphs, an extremal triangle-lollipop statement, path extremality among rooted trees, or the general Lonely Runner Conjecture.  After the triangle and even cases, the universal residual is an odd cycle of length at least five whose local transfer and charge matrices are entrywise positive.  Section~\ref{sec:odd} reduces this residual to whole-cycle inequalities, all explicitly labeled open.
+\begin{table}[ht]
+\centering\small
+\caption{Proved bounds and sufficient LRC thresholds for balanced-power realizations.}
+\label{tab:theorems}
+\begin{tabular}{@{}p{2.7cm}p{1.3cm}p{1.9cm}p{5.0cm}p{1.6cm}@{}}
+\toprule
+\raggedright System or core&Speeds&Bound on $\rho$&Proof type&\shortstack[l]{LRC\\threshold}\\ \midrule
+\raggedright Rooted tree (\ref{thm:tree})&$2m+1$&$\rho\le m$&\raggedright Symbolic; two exact threshold minima&$m\ge12$\\[2pt]
+\raggedright Any unicyclic (\ref{thm:linear})&$2s$&\eqref{eq:introlinear}&Symbolic&$s\ge27$\\[2pt]
+\raggedright Decorated triangle (\ref{thm:triangle})&$2s$&$\rho\le s+1$&\raggedright Analytic tails and exact finite residual&$s\ge15$\\[2pt]
+\raggedright Decorated even cycle (\ref{thm:even})&$2s$&$\rho<s$&\raggedright All-orthant Newton certificates&$s\ge14$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The triangle and even-cycle results are exact computer-assisted theorems,
+with the finite/all-size mechanisms described in Sections~\ref{sec:triangle}
+and \ref{sec:even}. The tree inequality and \eqref{eq:introlinear} are symbolic.
+
+The theorem boundary is important.  We do not prove the sharp inequality for all unicyclic graphs, an extremal triangle-lollipop statement, path extremality among rooted trees, or the general Lonely Runner Conjecture. The sharp bound remains open for general decorations of odd cycles of length at least five. Section~\ref{sec:odd} studies the positive full-support endpoint subclass and gives open whole-cycle sufficient conditions for its atoms. We do not prove that every remaining odd-core case reduces to this subclass.
 
 The literature audit was deliberately narrow.  Message passing on trees and single loops is standard in graphical models \cite{KschischangFreyLoeliger2001,Weiss2000,ChertkovChernyak2006}, while beta Stein identities and Krawtchouk transforms are standard analytic tools \cite{GoldsteinReinert2013,FeinsilverSchott2018}.  We found no theorem in these sources that implies the deletion-ratio, decorated-triangle, or decorated-even-cycle inequalities below.  Accordingly, we state the precise results without a broad priority claim.
 
@@ -131,9 +169,11 @@ $B_v=\{t:\|vt\|_{\mathbb T}<1/(N+1)\}$ would cover $\mathbb T$.
 On $B_v$ one has $1-\cos2\pi vt<c_N$, and all other factors are
 nonnegative.  Hence
 \[
- P_V(t;1)<c_N\sum_{v\in V}P_{V\setminus\{v\}}(t;1)
+ P_V(t;1)\le c_N\sum_{v\in V}P_{V\setminus\{v\}}(t;1)
 \]
-at every $t$.  Integration contradicts the hypothesis.
+at every $t$. Outside the finite union of the zeros of the factors, all
+factors are positive and the inequality is strict. Integration therefore
+gives $A(V)<c_ND(V)$, contradicting the hypothesis.
 \end{proof}
 
 The Fourier expansion is especially transparent.  Orthogonality gives
@@ -142,7 +182,12 @@ The Fourier expansion is especially transparent.  Orthogonality gives
                          \sum_v\eps_vv=0}}
        \left(-\frac12\right)^{|\supp\eps|}.
 \end{equation}
-Thus the relevant input is the complete ternary relation lattice, including signs and support sizes.
+The integer relation lattice is
+$\mathcal L(V)=\{\eps\in\mathbb Z^V:\sum_v\eps_vv=0\}$.
+The relevant input is its complete ternary slice
+$\mathcal L(V)\cap\{-1,0,1\}^V$, including signs and support sizes.
+We call this the \emph{complete ternary relation system}; the slice itself
+need not be closed under addition.
 
 \section{Graphical signed relations and balanced powers}
 
@@ -274,15 +319,18 @@ $\int(1-x^2)P'\dd\mu=\int xP\dd\mu$, also gives
  \eta_T(-1)&=\int(1-x^2)\{(k-1)H+K\}\dd\mu.\label{eq:etaminus}
 \end{align}
 
-Normalize each child as $h_i=a_i(1+t_ix)$, $|t_i|\le1$.  The inductive
+Normalize each nonleaf child as $h_i=a_i(1+t_ix)$, $|t_i|\le1$. The inductive
 constraints and $\eta_i-\kappa_i=h_i+(x-1)h_i'$ imply
 \[
  \kappa_i(1)\ge0,\qquad
  \kappa_i(-1)\ge a_i\max(0,3t_i-1).
 \]
 The two functionals \eqref{eq:kplus}--\eqref{eq:kminus} are monotone in
-each $\kappa_i$ and multilinear in the child pairs.  Successive endpoint
-reduction therefore leaves four normalized rays:
+each $\kappa_i$ and multilinear in the child pairs. The least admissible
+$\kappa_i/a_i$ is zero for $t_i\le1/3$ and
+$\tfrac12(3t_i-1)(1-x)$ for $t_i\ge1/3$.
+On each interval the pair depends affinely on $t_i$.
+Its endpoints give rays $A,B,C$ below; leaf children retain their exact ray $L$:
 \[
 \begin{array}{c@{\qquad}c@{\qquad}c}
  &h(x)&\kappa(x)\\ \midrule
@@ -291,38 +339,104 @@ reduction therefore leaves four normalized rays:
 \]
 The last ray is the exceptional leaf.
 
-Let the multiplicities of $L,A,B,C$ be $\ell,a,b,c$.  With $x=2t-1$
-and $\dd\nu(t)=\dd t/(\pi\sqrt{t(1-t)})$, remove the positive scalar and put
+Let the multiplicities of $L,A,B,C$ be $\ell,a,b,c$, respectively.
+Put $u=\ell+b$ and $k=a+c+u\ge1$.
+With $x=2t-1$ and $\dd\nu(t)=\dd t/(\pi\sqrt{t(1-t)})$, the product
+of the normalized messages equals $\gamma H(t)$, where
 \[
+ \gamma=2^{a+c-\ell}(2/3)^b>0,\qquad
  H(t)=(1+2t)^\ell(1-t)^a(1+t)^bt^c.
 \]
-Expand $(1+2t)^\ell(1+t)^b=\sum_{j=0}^{u}d_jt^j$, where
-$d_j\ge0$, $d_1\le2u$, and $d_2\le4$ when $u=2$.  The two endpoint
-functionals become $\sum_jd_jU_{c+j}$ and $\sum_jd_jV_{c+j}$.  Writing
+Write $(1+2t)^\ell(1+t)^b=\sum_{j=0}^{u}d_jt^j$.
+Thus $d_0=1$, $d_j\ge0$, $d_1=2\ell+b\le2u$, and $d_2\le4$ when
+$u=2$. For each $j$ set $r=c+j$ and $G_r(t)=t^r(1-t)^a$.
+Define the polynomial
+\[
+ Q_r=kG_r+(2t-1)G_r'+c\,t^{r-1}(1-t)^{a+1},
+\]
+where the last term is omitted when $c=0$. The two beta functionals are
+\begin{align*}
+ U_r&=\int(1-t)^2Q_r\dd\nu,\\
+ V_r&=2\int t(1-t)Q_r\dd\nu-\int(2t-1)G_r\dd\nu.
+\end{align*}
+Substitution in \eqref{eq:kplus}--\eqref{eq:kminus} gives
+$\kappa_T(1)=4\gamma\sum_jd_jU_{c+j}$ and
+$\kappa_T(-1)=2\gamma\sum_jd_jV_{c+j}$.
+Any positive child-normalization factors multiply both formulas.
+
+For the beta integral
 \[
  I_{r,a}=\int t^r(1-t)^a\dd\nu
  =\frac{(1/2)_r(1/2)_a}{(r+a)!},
 \]
-beta recurrences reduce their signs to the following cleared numerators:
+use $I_{r+1,a}/I_{r,a}=(2r+1)/(2r+2a+2)$ and its analogue in $a$.
+Expanding $Q_r$ then yields, for $r\ge1$,
+\[
+ \frac{U_r}{I_{r,a+2}}
+ =k+2r-\frac{2r(r+a+2)-c(2a+5)}{2r-1}
+       -\frac{2a(r-a-1)}{2a+3}
+ =\frac{N_+}{(2r-1)(2a+3)},
+\]
+and, for every $r\ge0$,
+\[
+ V_r=I_{r,a}\frac{N_-}{2(r+a+1)(r+a+2)}.
+\]
+Here $N_+=N_+^0+(u-j)(2r-1)(2a+3)$ and
+$N_-=N_-^0+(u-j)(2r+1)(2a+1)$, with
 \begin{align}
  N_+^0={}&4ar^2+4a^2r-8ar+12r^2-4a^2-5a-21r
        +c(4a^2+16a+15),\label{eq:Nplus}\\
  N_-^0={}&4a^2r+4ar^2-8ar+6a^2+2r^2+3a-5r
        +c(4a^2+8a+3).\label{eq:Nminus}
 \end{align}
-The general numerators add respectively
-$(k-a-r)(2r-1)(2a+3)$ and $(k-a-r)(2r+1)(2a+1)$.
-If $c\ge1$, regrouping \eqref{eq:Nplus}--\eqref{eq:Nminus} makes every
-term nonnegative, with the cases $r=c=1$ checked directly.  If $c=0$,
-the only negative individual beta terms are paired with the preceding shell:
-for the plus functional $r=1$ is absorbed using $d_1\le2u$; for the minus
-functional the two possible cases use
+The equality $k-a-r=u-j\ge0$ identifies the unused degree in the
+expansion. At $r=0$ one necessarily has $c=j=0$, and direct integration gives
 \[
- (V_0,V_1)=(1/4,-1/8),\qquad
- (V_0,V_1,V_2)=(1/2,0,-1/32),\quad d_2\le4.
+ U_0=I_{0,a+2}\left(k+\frac{2a(a+1)}{2a+3}\right)\ge0.
 \]
-Thus both \eqref{eq:kplus} and \eqref{eq:kminus} are nonnegative.
-Equations \eqref{eq:etaplus}--\eqref{eq:etaminus} close the induction.
+
+If $c\ge1$, the required regroupings are
+\begin{align*}
+ N_+^0&=4(r+c-1)a^2+\{4(r-1)^2+16c-9\}a
+              +3r(4r-7)+15c,\\
+ N_-^0&=(4r+4c+6)a^2+\{4(r-1)^2+8c-1\}a
+              +r(2r-5)+3c.
+\end{align*}
+For $r\ge2$, the coefficients of $a^2$ and $a$ and the constant groups
+are nonnegative. In particular, $r(2r-5)+3c\ge1$ when $r=2$,
+and it is positive for $r\ge3$.
+For $r=c=1$, the two numerators reduce to $4a^2+7a+6$ and $14a^2+7a$.
+The additional terms involving $u-j$ are also nonnegative.
+
+It remains to treat $c=0$. For the plus functional, $r\ge3$ gives
+nonnegative coefficients in the first regrouping. At $r=2$ the base
+numerator is $4a^2-5a+6>0$ for every integer $a\ge0$.
+Only $U_1$ may be negative. If it is, $d_1\le2u$ gives
+\begin{align*}
+ d_0U_0+d_1U_1&\ge U_0+2uU_1\\
+ &=\frac{I_{0,a+2}}{(a+3)(2a+3)}
+ \left\{4a^3+(17+2u)a^2+[2u(u-1)+15]a+3u(u-1)\right\}\ge0.
+\end{align*}
+The last inequality uses the integrality of $u\ge0$.
+If $U_1\ge0$, no pairing is needed; when $u=0$, the $r=1$ shell is absent.
+
+For the minus functional, $V_0\ge0$, and the second regrouping is
+nonnegative for $r\ge3$. At $r=1,2$ its base numerators are
+$10a^2-a-3$ and $14a^2+3a-2$, respectively, both positive when $a\ge1$.
+When $a=0$, the full numerators are $3u-6$ and $5u-12$.
+Since $r\le u$, there are exactly two possible negative-shell cases:
+\[
+\begin{array}{c|c|c}
+ u&\text{beta values}&\text{compensated sum}\\ \midrule
+ 1&(V_0,V_1)=(1/4,-1/8)&V_0+d_1V_1\ge1/4-2/8=0\\
+ 2&(V_0,V_1,V_2)=(1/2,0,-1/32)&V_0+d_1V_1+d_2V_2\ge1/2-4/32>0.
+\end{array}
+\]
+This also covers $u=1,2$ at the boundary; for $u=0$ only $V_0$ remains.
+Thus both endpoint residuals are nonnegative for every $k\ge1$.
+In \eqref{eq:etaminus}, $k-1\ge0$ and each child $\kappa_i\ge0$,
+including leaf children. Together with \eqref{eq:etaplus}, this closes
+the induction. The case $k=0$ is the separately stated leaf calculation.
 \end{proof}
 
 \begin{theorem}[Rooted-tree inequality]\label{thm:tree}
@@ -402,13 +516,46 @@ $p=\widehat g(0)$, $q=\widehat g(1)$, $r=\widehat g(2)$.  At $z=1$,
  M(g)=\begin{pmatrix}-p/2&q&-r/2\\-q/2&p&-q/2\\-r/2&q&-p/2\end{pmatrix}.
 \]
 Reflection splits this matrix into the odd scalar
-$\lambda=(r-p)/2$ and the even block
+$\alpha=(r-p)/2$ and the even block
 \begin{equation}\label{eq:evenblock}
  B(g)=\begin{pmatrix}-(p+r)/2&q\\-q&p\end{pmatrix},
- \qquad \tr\prod_iM(g_i)=\tr\prod_iB(g_i)+\prod_i\lambda_i.
+ \qquad \tr\prod_iM(g_i)=\tr\prod_iB(g_i)+\prod_i\alpha_i.
 \end{equation}
-This two-plus-one decomposition will be decisive for the sharp cycle
-theorems.
+This two-plus-one decomposition will be decisive for the triangle and
+even-cycle inequalities.
+
+\begin{remark}[A triangle with one leaf]\label{rem:workedexample}
+Let $H$ have vertices $0,1,2,3$ and edges $01,02,12,03$.
+With base $8$, its balanced-power speed set is
+\[
+ \{1,7,8,56,63,64,511,512\}.
+\]
+The four single-vertex speeds are $1,8,64,512$; the four edge speeds
+are $7,63,56,511$, respectively. Orient each edge from the smaller to
+the larger vertex. The complete ternary relations are exactly
+$a+\partial b=0$, with $a\in\{-1,0,1\}^4$ and
+$b\in\{-1,0,1\}^{\{01,02,12,03\}}$, by Proposition~\ref{prop:balanced}.
+There are $39$ such relations, counted with their signs and supports in
+\[
+ X_H(q)=1-10q^3+10q^4-4q^5+8q^6-6q^7.
+\]
+Eliminating vertex $3$ gives $h(z,x)=1+z^2x/2$, so
+\[
+ g_0(z,x)=(1-zx)(1+z^2x/2),\qquad g_1(z,x)=g_2(z,x)=1-zx.
+\]
+At $z=1$, the triples $(\widehat g_i(0),\widehat g_i(1),\widehat g_i(2))$
+are $(3/4,-1/4,-1/8)$ at vertex $0$ and $(1,-1/2,0)$ at vertices $1,2$.
+Thus
+\[
+ M_0=\begin{pmatrix}-3/8&-1/4&1/16\\1/8&3/4&1/8\\1/16&-1/4&-3/8\end{pmatrix},
+ \qquad
+ M_1=M_2=\begin{pmatrix}-1/2&-1/2&0\\1/4&1&1/4\\0&-1/2&-1/2\end{pmatrix}.
+\]
+The trace and its radial derivative, or equivalently $Z_H(z)=X_H(z/2)$,
+give $A_H=21/64$, $R_H=93/64$, and $\rho(H)=31/7<5$.
+This example illustrates the exact reduction, not the large-size LRC
+thresholds in Table~\ref{tab:theorems}.
+\end{remark}
 
 \section{A uniform linear inequality for all unicyclic graphs}\label{sec:linear}
 
@@ -517,8 +664,22 @@ at most
 \end{lemma}
 
 \begin{proof}
-Again it suffices by multiaffinity to take
-$P=(1+x)^a(1-x)^b$.  Put $N=a+b+2$ and $d=a-b-1$.  Under the normalized
+Expand $P$ as a convex combination of endpoint products, with coefficients
+$\alpha_\varepsilon=2^{-k}\prod_j(1+\varepsilon_jt_j)$ for
+$\varepsilon\in\{-1,1\}^k$.
+The same decomposition holds for the unnormalized tilted measure.
+Each endpoint density is positive outside a finite set, so its mass
+$Z_\varepsilon$ is positive. If $m_{\beta,\varepsilon}$ denotes the
+corresponding normalized moment, then
+\[
+ m_\beta=\frac{\sum_\varepsilon\alpha_\varepsilon Z_\varepsilon
+                         m_{\beta,\varepsilon}}
+                   {\sum_\varepsilon\alpha_\varepsilon Z_\varepsilon}.
+\]
+Thus $m_\beta$ is a mass-weighted convex combination of endpoint moments.
+Convexity of the disk in the claimed bound therefore reduces the proof
+to $P=(1+x)^a(1-x)^b$.
+Put $N=a+b+2$ and $d=a-b-1$. Under the normalized
 even measure $g\dd\theta$,
 \[
  u=\E\cos\theta=\frac dN,\qquad
@@ -608,7 +769,7 @@ Lemma~\ref{lem:lrc} applies.
 We now assume $C(H)=C_3$.  This section is intentionally explicit about
 the computer-assisted part of the proof.
 
-At vertex $i$, normalize the product of its component messages to $P_i(x)$.
+At vertex $i$, let $P_i(x)$ be the product of its component messages.
 We use the arcsine probability measure
 \[
  \dd\mu(x)=\frac{\dd x}{\pi\sqrt{1-x^2}}
@@ -645,9 +806,9 @@ Direct transfer expansion gives
 \begin{equation}\label{eq:triangleslack}
  A_H=\Phi(g_1,g_2,g_3),
 \end{equation}
-and, if $M=s-3$ is the number of off-cycle vertices,
+and, if $m_{\rm off}=s-3$ is the number of off-cycle vertices,
 \begin{equation}\label{eq:trianglemaster}
- (M+4)A_H-R_H=4\Phi(g_1,g_2,g_3)-\Psi(g_1,g_2,g_3)
+ (m_{\rm off}+4)A_H-R_H=4\Phi(g_1,g_2,g_3)-\Psi(g_1,g_2,g_3)
  +\sum_{\{i,j,k\}=\{1,2,3\}}\Phi(n_i-q_i,g_j,g_k).
 \end{equation}
 The verifier reconstructs both kernels and checks these identities on the
@@ -667,34 +828,256 @@ L&1+x/2&\tfrac12+x.
 \]
 The zero ray is redundant:
 $(h_0,\eta_0)=\tfrac19(h_-,\eta_-)+\tfrac89(h_L,\eta_L)$.
+By the definition of $\eta$ in Lemma~\ref{lem:treecone},
+\[
+ N_i=\sum_\alpha\eta_{i\alpha}\prod_{\beta\ne\alpha}h_{i\beta}
+     +(1+x)P_i'.
+\]
 Because \eqref{eq:trianglemaster} is separately affine in every component
 pair, the boundary is described by nine counts: minus, plus, and leaf
 counts at the three vertices.
+This reduction does not replace vertex counts by component counts.
+For a component with $m_{i\alpha}$ vertices, its full size is already
+included through
+$m_{i\alpha}h_{i\alpha}-r_{i\alpha}
+=\eta_{i\alpha}+(1+x)h_{i\alpha}'$.
+Thus $m_{\rm off}=\sum_{i,\alpha}m_{i\alpha}$ is absorbed before
+endpoint substitution. Later multiplicity counts refer only to the
+surrogate endpoint pairs; any increase above their least residuals adds
+nonnegative slack in the original integral.
 
-The cases through seven total components form $9{,}045$ canonical states
-modulo vertex permutation.  Their exact minimum slacks are
+Let $\mathcal S$ denote the right-hand side of
+\eqref{eq:trianglemaster} evaluated on the displayed endpoint pairs.
+Retaining all four rays gives twelve counts and $9{,}045$ canonical states
+through seven components, modulo vertex permutation. Removing the zero ray
+leaves $2{,}134$ nine-count states in the same range. The following minima
+refer to the twelve-count enumeration; $d$ counts components, not vertices:
 \begin{equation}\label{eq:smallmin}
 \begin{array}{c|rrrrrrrr}
-M&0&1&2&3&4&5&6&7\\ \midrule
-\min((M+4)A_H-R_H)&0&3/16&69/256&15/64&71/256&145/512&313/1024&69/256.
+d&0&1&2&3&4&5&6&7\\ \midrule
+\min\mathcal S&0&3/16&69/256&15/64&71/256&145/512&313/1024&69/256.
 \end{array}
 \end{equation}
 
-To cover all sizes, expand every leaf as a Bernoulli mixture over the
-already normalized plus/minus system.  Let
-$a=(a_1,a_2,a_3)$ be the genuine minus counts, $k=(k_1,k_2,k_3)$ the
-effective plus counts, and $j_i\in\{0,k_i\}$ a Boolean leaf-selection
-corner.  If $S_a(k)$ and $A_a(k)$ are the normalized plus/minus slack and
-area, Boolean summation by parts reduces the full expectation to atoms
+\subsection{Raw integrals and probability normalization}
+Let $a_i,b_i,l_i$ be the minus, plus, and leaf counts at vertex $i$.
+Writing $y=1+x$, the leaf factor is $(1+y)/2$.
+For a subset $X$ of the $L=\sum_i l_i$ distinguishable leaves, put
+$j_i=|X\cap\mathcal L_i|$ and $k_i=b_i+j_i$.
+Throughout the Jacobi reduction, $M=\sum_i a_i$ and $K=\sum_i k_i$.
+Write $A^{\rm raw}_a(k)$ and $S^{\rm raw}_a(k)$ for the area and
+endpoint slack with bags $(1-x)^{a_i}(1+x)^{k_i}$, without probability
+normalization. The local leaf identity gives
+\[
+ \mathcal S(a,b,l)=2^{-L}\sum_X
+ \left\{S^{\rm raw}_a(k)+(2|X|-L)A^{\rm raw}_a(k)\right\}.
+\]
+Pairing subsets that differ by one leaf and reindexing by the upper subset
+is Boolean summation by parts. It gives
+\[
+ \mathcal S(a,b,l)=2^{-L}\sum_X T^{\rm raw}_a(k,j),\qquad
+ T^{\rm raw}_a(k,j)=S^{\rm raw}_a(k)
+ +\sum_{i:j_i>0}j_i\{A^{\rm raw}_a(k)-A^{\rm raw}_a(k-e_i)\}.
+\]
+Define the positive masses
+\[
+ Z(a,k)=\int(1-x)^{a+1}(1+x)^k\dd\mu
+ =\frac{2^{a+k+1}(1/2)_{a+1}(1/2)_k}{(a+k+1)!},\qquad
+ \mathcal Z_a(k)=\prod_i Z(a_i,k_i),
+\]
+where $(q)_n=q(q+1)\cdots(q+n-1)$ and $(q)_0=1$.
+Hats denote division by $\mathcal Z_a(k)$, including
+$\widehat T_a(k,j)=T^{\rm raw}_a(k,j)/\mathcal Z_a(k)$.
+Since $Z(a,k-1)/Z(a,k)=(a+k+1)/(2k-1)$ for $k\ge1$,
 \begin{equation}\label{eq:atom}
- T_a(k,j)=S_a(k)+\sum_i j_i\{A_a(k)-A_a(k-e_i)\}.
+ \widehat T_a(k,j)=\widehat S_a(k)+\sum_{i:j_i>0}j_i
+ \left\{\widehat A_a(k)-\frac{a_i+k_i+1}{2k_i-1}
+                         \widehat A_a(k-e_i)\right\}.
 \end{equation}
-The pure plus/leaf sector ($a=0$) has a separate binomial summation-by-parts
-proof; it is strict except for the bare triangle.  We state the remaining
-generalized atom lemma with its exact proof certificate.
+At fixed $a,k$ this is affine in $j$, so its signs on
+$0\le j_i\le k_i$ reduce to the Boolean corners $j_i\in\{0,k_i\}$.
+The common mass in the Boolean sum is positive but depends on $k$;
+raw and normalized atoms must not be interchanged inside that sum.
+
+\subsection{The empty mask and the plus/leaf face}
+\begin{lemma}[Strict empty-mask slack]\label{lem:emptymask}
+For every $a,k\in\mathbb Z_{\ge0}^3$ with $M>0$,
+$\widehat T_a(k,0)=\widehat S_a(k)>0$.
+\end{lemma}
+
+\begin{proof}
+Under the product probability laws
+$\dd\pi_i=Z(a_i,k_i)^{-1}(1-x)^{a_i+1}(1+x)^{k_i}\dd\mu$, put
+\[
+ W(x)=\prod_{\rm cyc}(1-x_ix_{i+1})-\prod_i(1-x_i^2),\qquad
+ \Gamma(x)=\sum_{\rm cyc}(x_i-x_{i+1})^2(1+x_{i+2}).
+\]
+Direct expansion gives
+$W=\frac12\sum_{\rm cyc}(x_i-x_{i+1})^2(1-x_{i+2}^2)$ and
+$4W-\sum_i(1+x_i)\partial_iW=\Gamma$.
+If $\overline\Psi$ is the probability-normalized cycle-edge charge, the
+moment formula for \eqref{eq:trianglemaster} becomes
+\[
+ \widehat S=(2M+K)\widehat A-\overline\Psi+\E\Gamma,\qquad
+ \widehat A=\E W>0.
+\]
+The refined edge bound, with bag counts $a_i+k_i+1$, gives
+$\overline\Psi\le\{2(M+K)/3+3\}\widehat A$. Hence
+\[
+ \widehat S\ge\frac{4M+K-9}{3}\widehat A+\E\Gamma.
+\]
+The last expectation is strictly positive, since the product law has
+positive density in $(-1,1)^3$. This proves the claim when $4M+K\ge9$.
+The complement consists of $M=1$, $0\le K\le4$, and $M=2$, $K=0$.
+For $M=1$, enumeration modulo vertex permutation has respectively
+$1,2,4,6,9$ states, with exact minimum normalized slacks
+\[
+ 1/2,\quad21/16,\quad29/12,\quad23/8,\quad145/48.
+\]
+For $M=2,K=0$, the representatives $a=(0,0,2),(0,1,1)$ have
+slacks $1$ and $35/48$. These $24$ exhaustive rational evaluations are
+reproduced by \texttt{verify\_triangle\_boundary.py}.
+\end{proof}
+
+\begin{lemma}[Strict plus/leaf boundary]\label{lem:plusleaf}
+If $a=0$, then $\mathcal S(0,b,l)\ge0$, with equality only when
+$b=l=0$.
+\end{lemma}
+
+\begin{proof}[Exact coefficient and binomial proof]
+For $k=(u,v,w)$, write $\sigma=u+v+w$, $p=uv+uw+vw$, $r=uvw$, and
+$\mathcal D(k)=\prod_i(k_i+2)(k_i+3)$. Put
+\begin{align*}
+ P_+(k)&=\sigma^2p+p^2-10\sigma r+\sigma^3+4\sigma p-36r
+                +5(\sigma^2-p)+3\sigma,\\
+ Q_+(k)&=5\sigma p-33r+5\sigma^2+p+13\sigma+9.
+\end{align*}
+Direct beta moments give
+$\widehat S_0(k)=45P_+(k)/\mathcal D(k)$ and
+$\widehat A_0(k)=9Q_+(k)/\mathcal D(k)$.
+The inequalities $\sigma^2p\ge9\sigma r$, $p^2\ge3\sigma r$, and
+$\sigma p\ge9r$ show $P_+(k)>0$ for $k\ne0$.
+For $I\subseteq\{i:k_i>0\}$ define
+\begin{align*}
+ E_i(k)&=(2k_i-1)Q_+(k)-(k_i+3)Q_+(k-e_i),\\
+ N_I(k)&=5P_+(k)\prod_{i\in I}(2k_i-1)
+ +\sum_{i\in I}k_iE_i(k)\prod_{h\in I\setminus\{i\}}(2k_h-1).
+\end{align*}
+Then the correctly scaled raw atom is
+\[
+ T^{\rm raw}_0(k,k\one_I)=
+ \frac{9\mathcal Z_0(k)N_I(k)}
+      {\mathcal D(k)\prod_{i\in I}(2k_i-1)}.
+\]
+The following substitutions exhaust the nonempty masks, up to
+permutations preserving the mask. In every row, $x,y,z\ge0$ and every
+nonzero monomial coefficient of the substituted $N_I$ is positive.
+The last column gives its positive constant coefficient.
+\[
+\begin{array}{c@{\quad}l@{\quad}r}
+ I& (u,v,w)&N_I(0,0,0)\text{ after substitution}\\ \midrule
+100&(x+1,x+y+1,x+y+z+1)&204\\
+100&(x+y+1,x,x+y+z+1)&168\\
+100&(x+y+z+1,x,x+y)&36\\
+110&(x+y+1,x+y+z+1,x)&126\\
+110&(x+1,x+y+z+2,x+y+1)&1500\\
+110&(x+1,x+y+1,x+y+z+1)&48\\
+111&(x+2,x+y+2,x+y+z+2)&47250\\
+111&(1,x+2,x+y+2)&7200.
+\end{array}
+\]
+The remaining full-mask ray satisfies
+\[
+ N_{111}(1,1,z+2)=45z^4+462z^3+1386z^2+1617z+540>0.
+\]
+These are exact polynomial expansions, reconstructed by
+\texttt{verify\_plus\_leaf\_atom\_cone} in the boundary verifier.
+The only negative integer atom is
+$T^{\rm raw}_0(111,111)=-9/128$; all other nonzero integer states are
+positive, by affinity in $j$ and the empty-mask formula.
+
+A negative summand in the Boolean sum requires $b=0$ and $l_i\ge1$.
+The neighboring atoms are $T^{\rm raw}_0(211,211)=9/128$ and
+$T^{\rm raw}_0(100,100)=3/8$, including their permutations.
+The multiplicities of the negative and the $211$ states are
+\[
+ N_-=l_1l_2l_3,\qquad
+ N_2=\sum_i\binom{l_i}{2}\prod_{h\ne i}l_h
+     =\tfrac12N_-(L-3).
+\]
+There are also $L$ singleton subsets. Consequently
+\[
+ 2^L\mathcal S(0,0,l)\ge
+ \{9(N_2-N_-)+48L\}/128>0.
+\]
+For $L\ge5$ the first term is nonnegative; for $L=3,4$ the
+possible leaf triples are permutations of $(1,1,1)$ and $(2,1,1)$,
+and the numerator is $135$ and $183$, respectively.
+If no negative summand occurs, any attachment supplies a positive summand:
+take the empty subset when $b\ne0$, or a singleton when $b=0,l\ne0$.
+The all-empty state has zero slack. This proves the equality assertion.
+\end{proof}
+
+\subsection{The mixed Boolean--Jacobi atom}
+\begin{proposition}[Exhaustive atom-domain partition]\label{prop:atompartition}
+Let $a,k\in\mathbb Z_{\ge0}^3$ and $I\subseteq\{i:k_i>0\}$,
+with $M=\sum_i a_i$, $K=\sum_i k_i$, and $N=M+K$.
+The admissible indices have the following disjoint partition:
+\begin{enumerate}
+\item $M=0$, the plus/leaf sector, treated after Boolean reconstruction;
+\item $M>0$ and $I=\varnothing$, the empty-mask sector;
+\item $1\le M\le8$ and $I\ne\varnothing$;
+\item $M\ge9$ and $I\ne\varnothing$, partitioned by the six rows below,
+each split into $N\ge B$ and $N<B$.
+\end{enumerate}
+Here $d$ is the number of positive plus coordinates. The column $F_d(B)$
+counts the $N<B$ indices at the displayed fixed support; $\omega$ is its
+support multiplicity after the mask has been fixed.
+\[
+\begin{array}{c@{\quad}lrrrr}
+ I&\text{unselected plus support}&d&B&F_d(B)&\omega\\ \midrule
+ 111&\text{none}&3&18&8{,}400&1\\
+ 110&\text{positive}&3&19&14{,}532&1\\
+ 110&\text{zero}&2&27&87{,}108&1\\
+ 100&\text{both positive}&3&20&23{,}694&1\\
+ 100&\text{exactly one positive}&2&28&107{,}559&2\\
+ 100&\text{both zero}&1&24&12{,}145&1.
+\end{array}
+\]
+Consequently the six fixed-support counts sum to $253{,}438$;
+including $\omega$ gives $360{,}997$ labeled states for the three fixed masks.
+\end{proposition}
+
+\begin{proof}
+The first three conditions separate zero minus count, the empty mask,
+and small positive minus count. Every remaining index has $M\ge9$ and
+a nonempty mask. A simultaneous vertex permutation sends that mask to
+$100$, $110$, or $111$. All selected plus coordinates are positive.
+There are respectively two, one, or zero unselected coordinates.
+Up to permutations preserving the mask, their numbers of positive
+coordinates are $0,1,2$, or $0,1$, or $0$, giving precisely the six rows.
+For mask $100$, the two choices of a single positive unselected coordinate
+are exchanged by swapping those vertices. Their minus coordinates are
+swapped at the same time; no symmetry assumption on $a$ is imposed.
+
+For fixed positive support of size $d$, stars and bars gives
+$\binom{M+2}{2}$ minus triples and $\binom{K-1}{d-1}$ plus triples.
+Thus the exact finite count is
+\begin{align*}
+ F_d(B)&=\sum_{K=d}^{B-10}\binom{K-1}{d-1}
+                 \sum_{M=9}^{B-1-K}\binom{M+2}{2}\\
+ &=\sum_{K=d}^{B-10}\binom{K-1}{d-1}
+                 \left\{\binom{B+2-K}{3}-\binom{11}{3}\right\}.
+\end{align*}
+Evaluation gives the table. Its labeled counts retain the coordinate
+labels after fixing the mask; they do not enumerate all seven masks again.
+The split at $B$ is exhaustive because $N$ is an integer.
+This proposition concerns coverage, not signs; in particular, the
+$M=0$ sector is not claimed to have every atom nonnegative.
+\end{proof}
 
 \begin{lemma}[Generalized Boolean--Jacobi atom]\label{lem:atom}
-If $a\ne0$, then $T_a(k,j)\ge0$ at every admissible Boolean corner.
+If $a\ne0$, then $\widehat T_a(k,j)\ge0$ at every admissible Boolean corner.
 The only zero orbit of the atom is
 \[
  a=(0,0,1),\qquad k=j=(1,1,1),
@@ -705,23 +1088,24 @@ up to a permutation of the triangle vertices.
 \begin{proof}
 Under the product Jacobi probability law
 \[
- \dd\pi_i(x)=Z_i^{-1}(1-x)^{a_i+1}(1+x)^{k_i}\dd\mu(x),
+ \dd\pi_i(x)=Z(a_i,k_i)^{-1}(1-x)^{a_i+1}(1+x)^{k_i}\dd\mu(x),
 \]
 take independent $X_1,X_2,X_3$ and put
 \[
  W=\frac12\sum_{\rm cyc}(X_i-X_{i+1})^2(1-X_{i+2}^2),\quad
- A=\E W,\quad D_i=\E[(1-X_i)\partial_iW].
+ A=\widehat A_a(k)=\E W,\quad D_i=\E[(1-X_i)\partial_iW].
 \]
+Hereafter in this proof $S=\widehat S_a(k)$; $A,S,D_i,C_i,Q_I,P_J$
+all use this same probability normalization.
 Also set
 \[
- H=2\sum_{i<j}\E(X_i-X_j)^2.
+ \mathcal H=2\sum_{i<j}\E(X_i-X_j)^2.
 \]
-The pointwise square identity
-\[
- H-4A=2\sum_{\rm cyc}\E[(X_i-X_{i+1})^2X_{i+2}^2]\ge0
- \tag{6.1}
-\]
-is the basic three-vertex saving.  If $I$ is the selected mask and
+The basic three-vertex saving is the pointwise square identity
+\begin{equation}\label{eq:trianglesquare}
+ \mathcal H-4A=2\sum_{\rm cyc}\E[(X_i-X_{i+1})^2X_{i+2}^2]\ge0.
+\end{equation}
+If $I$ is the selected mask and
 $M_I=\sum_{i\in I}a_i$, Jacobi integration by parts gives the exact selected
 charge
 \[
@@ -729,17 +1113,17 @@ charge
 \]
 and the sound lower bound
 \begin{equation}\label{eq:QI}
- T_a(k,k\one_I)\ge
- Q_I:=S_a(k)+\sum_{i\in I}D_i-(M_I+|I|)A.
+ \widehat T_a(k,k\one_I)\ge
+ Q_I:=S+\sum_{i\in I}D_i-(M_I+|I|)A.
 \end{equation}
-Writing $J=I^c$, the refined cycle charge and (6.1) give
+Writing $J=I^c$, the refined cycle charge and the square identity give
 \begin{equation}\label{eq:PJ}
  Q_I\ge P_J:=
  \left(\frac M3+M_J+\frac K3+|J|-10\right)A
- +H-\sum_{j\in J}D_j.
+ +\mathcal H-\sum_{j\in J}D_j.
 \end{equation}
-The coefficient $M/3$ is the corrected cycle count; no propagation or
-deficit identity is used.
+For the empty mask use Lemma~\ref{lem:emptymask}. The following
+six tails and finite residual concern nonempty masks only.
 
 For $k_i>0$ an exact two-by-two square cone gives
 \[
@@ -747,15 +1131,15 @@ For $k_i>0$ an exact two-by-two square cone gives
 \]
 At the endpoint $k_i=0$, conditioning on the other two coordinates gives
 \[
- D_i\le H+a_iA,
+ D_i\le\mathcal H+a_iA,
 \]
 and if two unselected coordinates have zero plus count,
 \[
- D_j+D_\ell\le H+(a_j+a_\ell)A.
+ D_j+D_\ell\le\mathcal H+(a_j+a_\ell)A.
 \]
 After clearing the Jacobi denominators, the one-zero inequality is a
 quartic $N_a(p,q)$ that is concave in $(p-q)^2$; its three boundary families
-$p=q$, $p=0$, and $p=2$ have the positive discriminants/sign decompositions
+$p=q$, $p=0$, and $p=2$ have the sign and negative-discriminant decompositions
 recorded by the exact verifier.  The two-zero inequality clears to
 $B_2t^2+B_1t+B_0$, where every coefficient is nonnegative and
 \[
@@ -764,20 +1148,25 @@ $B_2t^2+B_1t+B_0$, where every coefficient is nonnegative and
 These formulas are reproduced, coefficient by coefficient, in the
 verification supplement.
 
-The resulting analytic tails, with $N=M+K$, are
+The resulting analytic tails are exactly $N\ge B$ in the six rows of
+Proposition~\ref{prop:atompartition}.
+Exact product-Newton and quadratic-shell certificates handle every
+$0<M\le8$ and find only the zero orbit stated above.
+Here the prior degree bounds come from the moment formulas, not from
+observed vanishing differences. At fixed $a$, multiply the atom by
 \[
-\begin{array}{c@{\quad}c@{\quad}c}
-I&\text{unselected plus support}&\text{first covered }N\\ \midrule
-111&-&18\\
-110&\text{positive}&19\\
-110&\text{zero}&27\\
-100&\text{both positive}&20\\
-100&\text{exactly one zero}&28\\
-100&\text{both zero}&24.
-\end{array}
+ \prod_i\nu_i(\nu_i+1)\prod_{i\in I}(2k_i-1),\qquad
+ \nu_i=a_i+k_i+2.
 \]
-An exact product-Newton coefficient theorem handles every $0<M\le8$ and
-finds only the zero orbit stated above.  For $M\ge9$ below the six tails,
+The result is a polynomial of degree at most $3$ in an unselected $k_i$
+and $4$ in a selected $k_i$. Indeed, the moments have quadratic
+numerators, and the selected-charge identity eliminates predecessor
+denominators. On an ordered chamber
+$k_{i_t}=1+x_1+\cdots+x_t$, the degree in $x_t$ is bounded by the sum
+of these bounds over $i_t,i_{t+1},\ldots$.
+Thus complete tensor grids determine the Newton coefficients exactly;
+additional vanishing-difference layers are only regression checks.
+For $M\ge9$ below the six tails,
 the finite domain is exhaustive because all variables are nonnegative
 integers, each selected coordinate has $k_i\ge1$, and the displayed total
 cutoffs bound every composition.  The decisive checked quantity is $Q_I$
@@ -790,14 +1179,28 @@ I&\text{states}&\min Q_I&\text{attaining }(a;k)\\ \midrule
 100&250{,}957&2773/3920&(12,5,5;1,0,0).
 \end{array}
 \end{equation}
-The total is $360{,}997$.  For example, $a=(0,0,9)$,
+The primary verifier evaluates all $360{,}997$ labeled states.
+The second evaluates $253{,}438$ representatives covering the same domain
+by symmetry. Only the one-selected class with exactly one positive
+unselected plus count has multiplicity two; the other classes have
+multiplicity one. For example, $a=(0,0,9)$,
 $k=(1,1,1)$, $I=111$ has $P_J=-3/104$ but $Q_I=189/26>0$; hence checking
-only the master would be invalid.  One verifier evaluates \eqref{eq:QI}
-through the transfer-polynomial reduction.  A second implementation rederives
-$Q_I$ directly from raw Jacobi moment formulas, proves the two conditional
-identities, and re-enumerates the same six finite domains.  Both use
-\texttt{fractions.Fraction}; neither uses floating point or a stored sign
-table.  This proves the lemma.
+only the master would be invalid. One verifier evaluates \eqref{eq:QI}
+through the transfer-polynomial reduction. The second independently
+reconstructs $A,S,D_i$ from ordinary Jacobi moments and the kernel
+\[
+ W(z;x)=\prod_{\rm cyc}(1-zx_ix_{i+1})-z^3\prod_i(1-x_i^2),
+ \qquad \overline\Psi=-\E\partial_zW(1;X).
+\]
+It uses the identity for $\widehat S$ in Lemma~\ref{lem:emptymask},
+without calling the primary area/slack evaluator or its $\Phi,\Psi$
+functions. Cross-checks cover $729$ area/slack states and $3{,}375$ masks;
+the decisive finite enumeration uses the independent evaluator throughout.
+Both implementations share the analytic reductions, composition generator,
+and \texttt{fractions.Fraction} arithmetic. The independence concerns the
+evaluation of $Q_I$, not the entire proof or its arithmetic library.
+Neither reads a stored sign table or uses floating point. This proves the
+lemma.
 \end{proof}
 
 \begin{theorem}[Sharp triangle-core inequality]\label{thm:triangle}
@@ -810,10 +1213,12 @@ Equality holds if and only if $H=C_3$.
 \end{theorem}
 
 \begin{proof}
-Endpoint multiaffinity reduces to the nine-count cone.  The pure plus/leaf
-summation-by-parts theorem and Lemma~\ref{lem:atom} cover every endpoint
+Endpoint multiaffinity reduces to the nine-count cone.
+Lemmas~\ref{lem:plusleaf} and \ref{lem:atom} cover every endpoint
 state.  If a genuine minus component is present, the empty-subset
-plus/minus atom is strictly positive even in the exceptional zero orbit;
+plus/minus atom is strictly positive by Lemma~\ref{lem:emptymask}.
+This summand has positive weight in the raw Boolean sum, even when another
+summand lies in the exceptional zero orbit;
 if none is present, the plus/leaf theorem is strict unless there is no
 attachment.  Returning through the convex zero ray and the rooted-message
 cone proves $(s+1)A_H-R_H\ge0$ with the stated equality case.
@@ -831,16 +1236,21 @@ For $s\ge15$, $(2s+1)^2>20(3s+1)$, while
 $1-\cos(2\pi/(2s+1))<20/(2s+1)^2$.
 \end{proof}
 
-\section{The strict sharp theorem for decorated even cycles}\label{sec:even}
+\section{The strict inequality for decorated even cycles}\label{sec:even}
 
 Assume now that the cycle length $\ell\ge4$ is even.  Endpoint
 multiaffinity again reduces every attached component to minus, plus, or leaf
 type.  Fix minus counts $a_i$, expand leaves into Bernoulli plus states, and
 apply Boolean summation by parts.  The atoms are
 \begin{equation}\label{eq:evenatom}
- T_a(c,I)=S_a(c)+\sum_{i\in I}c_i\{A_a(c)-A_a(c-e_i)\},
+ T_a(c,I)=S^{\rm raw}_a(c)+\sum_{i\in I}c_i
+                 \{A^{\rm raw}_a(c)-A^{\rm raw}_a(c-e_i)\},
  \qquad I\subseteq\{i:c_i>0\}.
 \end{equation}
+Here $A^{\rm raw}$ and $S^{\rm raw}$ are unnormalized cycle integrals,
+with the coefficient-one target slack $sA_H-R_H$ after endpoint reduction.
+Thus $T_a(c,I)$ in this section is raw; its normalization is specified in
+\eqref{eq:eventransferatom} below.
 
 For one local state put $x=2a+3$, $y=2c+1$ and
 \begin{equation}\label{eq:evenN}
@@ -858,13 +1268,61 @@ K_{a,c}=\begin{pmatrix}
 \[
  \lambda_{a,c}=2a+c+\frac{2(a+c+3)}{2a+3}>0.
 \]
-Let $F_{a,c}>0$ be the common beta normalization.  Its contiguous ratio is
+The absolute normalization is
+\[
+ F_{a,c}=Z(a,c)\frac{(2a+3)(2c+1)}{2(a+c+2)(a+c+3)}>0,
+ \qquad
+ Z(a,c)=\frac{2^{a+c+1}(1/2)_{a+1}(1/2)_c}{(a+c+1)!}.
+\]
+Its contiguous ratio, for $c\ge1$, is
 $r_{a,c}=F_{a,c-1}/F_{a,c}=(a+c+3)/(2c+1)$.  At a selected coordinate,
 \begin{equation}\label{eq:evenselected}
  K^*_{a,c}=K_{a,c}+c\{N_{a,c}-r_{a,c}N_{a,c-1}\},\qquad
  \lambda^*_{a,c}=\lambda_{a,c}+c(1-r_{a,c}).
 \end{equation}
-Direct beta moments and \eqref{eq:evenblock} give the exact atom identity
+We spell out the matrix and scalar normalization. In the integration
+variable $t$, set
+\[
+ P(t)=(1-t)^a(1+t)^c,\quad g(t)=(1-t)P(t),\quad
+ b(t)=(1+2a+c)g(t)-tP(t)+(1-t^2)P'(t).
+\]
+Indeed, the endpoint residuals give
+$\sum_j\eta_j\prod_{h\ne j}h_h=(2a+c)P$; hence $b$ is the bag
+contribution to the coefficient-one slack after absorbing the component
+sizes and differentiating the cycle-vertex factor.
+For any bag weight $f$, let $B(f)$ be
+\eqref{eq:evenblock}, and let $J(f)$ be the matrix obtained by retaining
+only its first column. Marking the adjacent cycle edge contributes $J(g)$,
+so the local even charge is $C=B(b)+J(g)$. With the fixed basis
+\[
+ U=\begin{pmatrix}1&-1\\-1&-1\end{pmatrix},\qquad U^{-1}=\tfrac12U,
+\]
+direct beta integration gives
+\begin{equation}\label{eq:evenlocalnormalization}
+ U^{-1}B(g)U=F_{a,c}N_{a,c},\qquad
+ U^{-1}CU=F_{a,c}K_{a,c}.
+\end{equation}
+The unmarked odd scalar and its marked charge are, respectively,
+\[
+ \alpha=-\int(1-t^2)g\dd\mu=-2F_{a,c},\qquad
+ \beta=-\int(1-t^2)(b+g)\dd\mu=-2F_{a,c}\lambda_{a,c}.
+\]
+For the last equality, integration by parts yields
+$\int(1-t^2)^2P'\dd\mu=3\int t(1-t^2)P\dd\mu$, and beta ratios give
+\[
+ \frac{\int t(1-t^2)P\dd\mu}{\int(1-t^2)g\dd\mu}
+ =\frac{c-a}{2a+3},\qquad
+ \frac{\beta}{\alpha}=2+2a+c+\frac{2(c-a)}{2a+3}=\lambda_{a,c}.
+\]
+At a selected coordinate, adding $c$ times the difference of the current
+and predecessor area charges gives exactly \eqref{eq:evenselected}.
+Every unmarked normalized scalar is therefore $-2$, and every marked one
+is $-2\lambda_i^{(I)}$. The scalar part of the Leibniz sum is
+\[
+ \frac{\sum_i\beta_i^{(I)}\prod_{j\ne i}\alpha_j}{\prod_jF_{a_j,c_j}}
+ =(-2)^\ell\sum_i\lambda_i^{(I)}.
+\]
+Together with the fixed even-block conjugation, this proves the exact atom identity
 \begin{equation}\label{eq:eventransferatom}
  \frac{T_a(c,I)}{\prod_iF_{a_i,c_i}}
  =L_a(c,I)+(-2)^\ell\Delta_a(c,I),
@@ -894,11 +1352,14 @@ imply the positive-forcing recurrence
 \end{equation}
 
 \begin{lemma}[Even-cycle transfer cone]\label{lem:evencone}
-For every nonnegative integer $a,c$ and every selection status allowed in
-\eqref{eq:evenatom}, the grouped charges are entrywise positive after the
-following unique exceptions are paired: an unselected state $(a,c)=(1,0)$
-with empty-run length zero or one.  Every ordered pair and every ordered
-triple of these exceptional blocks has strictly positive grouped charge.
+Let $a,c\ge0$ be integers with $a+c>0$, so that the terminal bag is
+nonempty, and let the selection status be allowed in \eqref{eq:evenatom}.
+For every empty-run length $r\ge0$, $G_r$ is entrywise positive.
+The charge $C_r$ is entrywise positive except for the unselected state
+$(a,c)=(1,0)$ at $r=0,1$, called the exceptional blocks.
+Every ordered pair or triple of exceptional blocks has positive grouped
+charge. An exceptional block followed by any nonexceptional nonempty-bag
+block also has positive grouped charge.
 \end{lemma}
 
 \begin{proof}[Exact certificate proof]
@@ -914,20 +1375,71 @@ C_3&=\begin{pmatrix}344/5&648\\56/5&1224/5\end{pmatrix}.
 \end{aligned}
 \]
 Thus \eqref{eq:runrecurrence} makes every later charge positive.
+For a fixed left block $(G,C)$, the charge of its product with an
+empty-run block satisfies the same recurrence, with positive forcing
+$4GE^rN$. The certificates below verify exceptional-followed-by-ordinary
+products at $r=0,1$. When the terminal state is itself $(1,0)$, the
+exceptional-pair checks give those two initial values. The recurrence
+therefore proves the asserted product positivity for every run length.
 
 The remaining assertions are polynomial inequalities on three integer
 orthants: $a\ge0,c\ge1$ for selected/positive-plus states,
 $a\ge2,c=0$ for the minus-only ray, and their block products.  After
-clearing the displayed positive denominators, each entry is expanded in the
-Newton basis $\binom ui\binom vj$.  Exact coefficient extraction produces
+clearing the positive denominators, each entry is expanded in the
+Newton basis $\binom ui\binom vj$.
+The prior degree bound is $(3,4)$: multiply by $xy$ in the unselected
+case and $xy(y-2)$ in the selected case, where $x=2a+3$, $y=2c+1$.
+For the only potentially hidden denominator, cancellation gives
+\[
+ xy(y-2)r_{a,c}N_{a,c-1}
+ =(a+c+3)\begin{pmatrix}x(y-2)&x(x+2)\\y(y-2)&x(y-2)\end{pmatrix}.
+\]
+The explicit formulas for $N,K,\lambda$ then have the stated degree bound.
+Fixed matrix multiplication and the shifts $a=u,c=v+1$ preserve it.
+On $c=0,a=u+2$, multiplication by $x$ gives degree at most $3$.
+Consequently a $4\times5$ grid, or four points on the minus-only ray,
+determines the polynomial; the verifier uses a larger grid as an audit.
+Exact coefficient extraction produces
 $73$ certificate families with $595$ nonzero coefficients; the largest
 bidegree is $(3,4)$ and every nonzero coefficient lies in
 $[12/5,41568]$.  Nonnegative Newton coefficients prove the inequalities for
 the whole integer orthants, not merely on a finite grid.  Separately, direct
 rational multiplication checks all four ordered exceptional pairs, all
 eight ordered triples, $315$ instances of \eqref{eq:runrecurrence}, and
-$84$ raw atoms against \eqref{eq:eventransferatom}.  These checks are
+$84$ raw atoms against \eqref{eq:eventransferatom}, and $120$ local states
+against the raw-moment matrix and scalar normalizations above. These checks are
 reconstructed by \texttt{verify\_even\_cycle.py}.
+\end{proof}
+
+\begin{lemma}[Cyclic superblock partition]\label{lem:cyclicpartition}
+Let $(G_i,C_i)_{i=1}^q$, $q\ge1$, be a cyclically ordered list of $2\times2$
+matrix pairs with $G_i>0$ entrywise. Call a block ordinary if $C_i>0$
+and exceptional otherwise. Suppose every ordered pair and triple of exceptional blocks,
+and every exceptional block followed by an ordinary block, has positive
+grouped charge. Unless the list consists of one exceptional block, it can
+be partitioned, without reversing or permuting factors, into consecutive
+superblocks with positive transfer and charge. Its total marked trace is
+then strictly positive.
+\end{lemma}
+
+\begin{proof}
+The ordered composition law is
+\[
+ (G,C)\circ(H,D)=(GH,CH+GD).
+\]
+It is associative, by the Leibniz rule. Cyclically changing the cut does
+not change the marked trace. If an ordinary block exists, cut the list
+just after one such block and consider each maximal exceptional run
+followed by the next ordinary block. Pair an even run and retain the
+ordinary block. In an odd run, pair all but the last exceptional block,
+then group that last block with the following ordinary block in that order.
+This uses only the exceptional--ordinary conclusion, never its reverse.
+If all blocks are exceptional, an even number can be paired; an odd number
+at least three can be partitioned into one ordered triple and pairs.
+A single ordinary block already has positive charge. These cases exhaust
+all nonempty cyclic lists except the excluded singleton. Products of
+entrywise-positive matrices are positive, so the grouped Leibniz sum
+has positive trace.
 \end{proof}
 
 \begin{theorem}[Strict even-cycle inequality]\label{thm:even}
@@ -940,13 +1452,13 @@ then
 \end{theorem}
 
 \begin{proof}
-Cut the cyclic word before every nonempty bag and regard it as a cyclic list
-of empty-run blocks.  Pair a maximal even string of exceptional blocks.  In
-an odd string followed by a good block, pair all but the last and join that
-last block to the good one.  If the entire cyclic list is exceptional, use
-pairs, or one triple and pairs.  Lemma~\ref{lem:evencone} partitions the
-word into superblocks whose transfer and charge matrices are entrywise
-positive.  The Leibniz rule therefore gives $L_a(c,I)>0$.  In the all-empty
+In the chosen cycle orientation, assign each nonempty bag its immediately
+preceding run of empty bags. Starting just after a nonempty bag gives the
+ordered blocks $(E^rN,H_rN+E^rK)$. A cyclic list consisting of one
+exceptional block would have cycle length one or two, excluded by $\ell\ge4$.
+Lemmas~\ref{lem:evencone} and \ref{lem:cyclicpartition} therefore partition
+the nonempty-bag case into positive superblocks and give $L_a(c,I)>0$.
+In the all-empty
 case, \eqref{eq:runrecurrence} starts from
 $\tr H_2=8$, $\tr H_3=24$ and again gives positivity.  Moreover
 $\Delta_a(c,I)>0$.  Since $\ell$ is even, every atom in
@@ -966,22 +1478,36 @@ Theorem~\ref{thm:even} gives $A_H/D_H>1/(3s)$, and
 $(2s+1)^2>60s$ for $s\ge14$.  Use the same cosine estimate as above.
 \end{proof}
 
-\section{The exact odd full-support frontier}\label{sec:odd}
+\section{Odd cycles: the positive full-support subclass}\label{sec:odd}
 
-Triangle cores and even cores are now closed.  The remaining universal
-case is an odd cycle of length $n\ge5$ after all local zero/support
-reductions.  In normalized coordinates every local transfer and marked
-charge is entrywise positive.  Write
+Let $n\ge5$ be odd. We restrict attention to genuine endpoint states
+from \eqref{eq:evenN}--\eqref{eq:evenselected}, with nonnegative integer
+counts $a_i,c_i$ and selection allowed only when $c_i>0$. Require every
+bag to be nonempty and every local transfer and marked charge to be
+entrywise positive, with positive scalar charge. We call these
+\emph{positive full-support endpoint words}. Write
 \[
  N_i=\begin{pmatrix}1&u_i\\v_i&1\end{pmatrix},\qquad K_i>0,\qquad
  \lambda_i>0,\qquad \Delta=\sum_i\lambda_i.
 \]
-The missing inequality is the whole-cycle marked trace bound
+This is a subclass, not a proved exhaustive reduction of all odd cores.
+Empty bags and unselected $(a,c)=(1,0)$ bags are excluded because their
+marked charges have negative entries. The even-cycle grouping argument
+does not preserve the displayed local form: for example,
+\[
+ EN_{0,1}=\begin{pmatrix}28/3&20/3\\8/3&8/3\end{pmatrix}
+\]
+does not have unit diagonal. Grouping also changes the number of factors,
+whereas the scalar penalty below depends on the original cycle length.
+No reduction preserving this marked-trace comparison is established here.
+
+By \eqref{eq:eventransferatom}, nonnegativity of an atom in this subclass
+is equivalent to the whole-cycle marked trace bound
 \begin{equation}\label{eq:missingL}
  L:=\sum_i\tr(N_0\cdots K_i\cdots N_{n-1})\ge2^n\Delta.
 \end{equation}
-No result below asserts \eqref{eq:missingL}; this section derives exact
-sufficient conditions for it.
+No result below proves \eqref{eq:missingL}; the identities give sufficient
+conditions within the stated subclass only.
 
 Insert a variable $t$ on every off-diagonal entry.  Then
 \[
@@ -1021,17 +1547,18 @@ product is one, changes every transfer to
 \end{equation}
 The gauge telescopes around the cycle and commutes with insertion of $t$;
 therefore every diagonal marked-shell coefficient is invariant.  The marked
-$K_i$ is generally still asymmetric.  Thus \eqref{eq:oddgauge} removes the
-transfer-side orientation and identifies charge skew as the exact residual
-obstruction.
+$K_i$ is generally still asymmetric. Thus \eqref{eq:oddgauge} symmetrizes
+the transfer off-diagonals but does not itself establish a trace inequality.
 
 For a mark $i$ write
 \[
  [t^{2h}]\,N_0(t)\cdots K_i(t)\cdots N_{n-1}(t)
  =\begin{pmatrix}A_{i,h}&*\\ *&B_{i,h}\end{pmatrix}.
 \]
-All $A_{i,h},B_{i,h}$ are positive.  Expanding by transition subsets gives
-the exterior-square identity
+For $0\le h\le(n-1)/2$, all $A_{i,h},B_{i,h}$ are positive. Let $T$
+range over transition subsets of size $2h$, and let $A_{i,T},B_{i,T}$
+be their individual product contributions to the two diagonal entries.
+Expanding both sides gives the exterior-square identity
 \begin{equation}\label{eq:exterior}
  A_{i,h}B_{i,h}=
  \left(\sum_T\sqrt{A_{i,T}B_{i,T}}\right)^2
@@ -1044,7 +1571,8 @@ projectively aligned.  This is why ordinary Gram positivity does not close
 the problem, but it supplies a whole-cycle Lorentz cone.
 
 \begin{conjecture}[Aggregate marked-shell Lorentz inequalities]\label{open:lorentz}
-For every odd positive full-support word and every $h\ge1$,
+For every positive full-support endpoint word defined above, of odd length
+$n\ge5$, and every $1\le h\le(n-1)/2$,
 \begin{equation}\label{eq:strongLorentz}
  \sum_i\sqrt{A_{i,h}B_{i,h}}\ge\binom n{2h}\Delta.
 \end{equation}
@@ -1068,11 +1596,13 @@ $X_h=\sum_iA_{i,h}$, and $Y_h=\sum_iB_{i,h}$.
 
 Any of \eqref{eq:strongLorentz} or \eqref{eq:weakLorentz}, together with
 the appropriate bottom condition, implies \eqref{eq:shellsufficient} by
-$A+B\ge2\sqrt{AB}$ and hence proves the sharp odd-cycle inequality.  These
-conditions remain open; bounded exact and seeded searches are discovery
-evidence only and are not part of the proof record.
+$A+B\ge2\sqrt{AB}$ and hence proves nonnegativity of the corresponding
+atom in this subclass. These conditions remain open. Arbitrarily decorated
+odd cycles also require arguments for the excluded endpoint states.
+Bounded exact and seeded searches are discovery evidence only and are not
+part of the proof record.
 
-Two exact failures explain why the residual is global.  A local one-leaf
+Two exact examples limit natural local approaches. A local one-leaf
 Toeplitz strengthening has determinant $-407/65536$.  Also the normalized
 shell ratios need not be monotone: for the genuine positive five-word
 \[
@@ -1095,22 +1625,26 @@ $\sqrt2$ uses exact arithmetic in $\Q(\sqrt2)$.  No floating-point search
 is cited as proof.  The packaged driver \texttt{verification/verify\_all.py}
 performs the following checks from a clean directory:
 \begin{enumerate}
-\item it reconstructs the rooted-tree beta identities, the four-ray cone,
+\item it reconstructs the rooted-tree beta identities and shell compensation, the four-ray cone,
 and every unlabeled rooted tree through the stated finite threshold;
 \item it compares direct signed-relation enumeration with three-state branch
 elimination and audits the exact $\Q(\sqrt2)$ Toeplitz minors and the
 conditional edge identity;
 \item it reconstructs \eqref{eq:triangleslack}--\eqref{eq:trianglemaster},
-the $9{,}045$ small triangle states, the $M\le8$ Newton theorem, and both
-independent enumerations of the $360{,}997$ residual states in
-\eqref{eq:360997};
-\item it reconstructs all $73$ even-cycle Newton families and the exceptional
+the $9{,}045$ twelve-count states and the reduced $2{,}134$-state count,
+the plus/leaf compensation and $24$ empty-mask states, the $M\le8$
+Newton theorem, and both residual verifiers for \eqref{eq:360997}:
+$360{,}997$ direct evaluations in the primary implementation and
+$253{,}438$ representative evaluations covering $360{,}997$ labeled
+states in the second;
+\item it checks the local even-block/scalar normalization and reconstructs all $73$ even-cycle Newton families and the exceptional
 block products; and
-\item it checks the odd gauge telescope, transition-shell extraction,
-exterior-square identities on exact rational instances, and the stated
-nonmonotonicity witness.  These last checks verify reductions and no-go
-examples, not the open inequalities in Conjecture~\ref{open:lorentz}.
+\item it checks the odd gauge telescope, transition-shell extraction, and the stated
+nonmonotonicity witness. These last checks verify identities and no-go
+examples, not the inequalities in Open sufficient condition~\ref{open:lorentz}.
 \end{enumerate}
+The exterior-square identity \eqref{eq:exterior} follows by algebraic
+expansion; no separate computational check of it is claimed.
 The supplement reports expected terminal markers, arithmetic models, and
 the exact checked domains.  Machine-readable summaries are generated by the
 driver and are not proof inputs; each verifier reconstructs its quantities
@@ -1122,20 +1656,27 @@ The graphical relation model admits a complete transition from trees to
 unicyclic dependency systems at the level of exact messages.  The uniform
 Toeplitz/edge argument controls every unicyclic graph linearly; the triangle
 and even-cycle arguments sharpen the coefficient to the conjectured value
-on those cores.  What remains is neither a hidden finite enumeration nor a
-local sign defect.  It is the whole-cycle inequality
-\eqref{eq:missingL} for odd, positive, full-support words of length at least
-five.  The odd gauge and exterior-square identity put that frontier in a
-canonical form, while Conjecture~\ref{open:lorentz} records sound sufficient
-conditions.  The sharp all-unicyclic theorem, extremal classifications, and
-the general Lonely Runner Conjecture remain open.
+on those cores. For the positive full-support subclass of odd endpoint
+words, the odd gauge and exterior-square identity give a whole-cycle
+formulation, with open sufficient conditions in
+Open sufficient condition~\ref{open:lorentz}. These conditions concern that subclass only.
+A reduction handling empty and exceptional bags while preserving the
+odd-cycle marked-trace comparison is also missing. The sharp
+all-unicyclic theorem, extremal classifications, and the general Lonely
+Runner Conjecture remain open.
 
-
-\bibliographystyle{abbrv}
-\bibliography{references}
 
 \section*{Use of AI-assisted tools}
 
-Generative AI systems, including the OpenAI GPT-5.6 systems documented in the accompanying research record, were used during exploratory proof search, computational prototyping, literature-query formulation, exact-verifier development, and manuscript revision. All mathematical statements, proofs, citations, and computational artifacts included in the final manuscript were reviewed by the author. Exact computational claims are accompanied by reproducible verification code. The author takes full responsibility for the content of the article.
+OpenAI GPT-5.6 Sol was used during exploratory proof search, computational prototyping, literature-query formulation, exact-verifier development, and manuscript revision. All mathematical statements, proofs, citations, and computational artifacts included in the final manuscript were reviewed by the author. Exact computational claims are accompanied by reproducible verification code. The author takes full responsibility for the content of the article.
+
+\section*{Code availability}
+
+The verification code and machine-readable certificates accompanying this
+article are available at
+\url{https://github.com/Baymax-ray/tree_unicyclic_riesz_lrc}.
+
+\bibliographystyle{abbrv}
+\bibliography{references}
 
 \end{document}

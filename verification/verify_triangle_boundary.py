@@ -448,9 +448,19 @@ def verify_corner_enumeration(max_total: int = 7) -> dict[str, object]:
             }
         )
 
+    reduced_checked = 0
+    for total in range(max_total + 1):
+        for counts in weak_compositions(total, 9):
+            if counts[:3] <= counts[3:6] <= counts[6:]:
+                reduced_checked += 1
+    if max_total == 7:
+        assert checked == 9045 and reduced_checked == 2134
     return {
         "status": "PASS",
         "type_order": list(TYPE_LABELS),
+        "enumerated_count_coordinates": 12,
+        "reduced_count_coordinates": 9,
+        "reduced_canonical_configurations_checked": reduced_checked,
         "max_total_components": max_total,
         "canonical_configurations_checked": checked,
         "distinct_local_bags_cached": len(cache),
@@ -1200,6 +1210,20 @@ def verify_arbitrary_plus_minus_jacobi_subcone() -> dict[str, object]:
         )
     assert residue_checked == 22
 
+    # With M=sum(minus), K=sum(plus), the strict analytic tail is
+    # 4M+K>=9. Besides the preceding M=1, K=0..4 cases, its entire
+    # M>0 complement contains just these two M=2, K=0 orbits.
+    pure_minus_residue = []
+    for counts, expected in (
+        ((0, 0, 2), Fraction(1)),
+        ((0, 1, 1), Fraction(35, 48)),
+    ):
+        states = tuple(bag_state((a, 0, 0, 0)) for a in counts)
+        mass = states[0][1][0] * states[1][1][0] * states[2][1][0]
+        value = boundary_slack(states) / mass
+        assert value == expected and value > 0
+        pure_minus_residue.append({"minus": counts, "slack": str(value)})
+
     return {
         "status": "PASS",
         "wedge_identity": (
@@ -1209,10 +1233,12 @@ def verify_arbitrary_plus_minus_jacobi_subcone() -> dict[str, object]:
             "4W-sum_i(1+x_i)*partial_i(W)="
             "sum_cyclic((x-y)^2*(1+z))"
         ),
-        "finite_residue": "one minus component and 1<=K<=5",
+        "finite_residue": "M=1,K=0..4 and M=2,K=0; K counts plus components",
         "finite_residue_configurations_checked": residue_checked,
         "finite_residue_minima": residue_rows,
-        "large_parameter_condition": "K+3*A_minus>=9",
+        "two_minus_zero_plus_residue": pure_minus_residue,
+        "total_empty_mask_residue_checked": residue_checked + len(pure_minus_residue),
+        "large_parameter_condition": "4*M+K>=9",
     }
 
 

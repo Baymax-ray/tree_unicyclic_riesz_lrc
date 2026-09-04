@@ -5,6 +5,7 @@ The symbolic proof is in the accompanying manuscript. This script
 independently checks:
 
 * the beta-moment formulas for the two endpoint functionals;
+* the displayed numerator regroupings and low-shell compensation identity;
 * the four-extreme-type cone for a configurable box of multiplicities;
 * the residual induction and root-slack identity on every rooted tree through
   a configurable size.
@@ -215,7 +216,63 @@ def check_beta_formulas(max_parameter: int) -> int:
                         direct,
                         claimed,
                     )
+                    a, c, u = a_count, c_count, u_count
+                    r = c + j
+                    n_minus = (
+                        (4 * r + 4 * c + 6) * a * a
+                        + (4 * (r - 1) ** 2 + 8 * c - 1) * a
+                        + r * (2 * r - 5) + 3 * c
+                        + (u - j) * (2 * r + 1) * (2 * a + 1)
+                    )
+                    assert direct[1] == beta_moment(r, a) * Fraction(
+                        n_minus, 2 * (r + a + 1) * (r + a + 2)
+                    )
+                    if r:
+                        n_plus = (
+                            4 * (r + c - 1) * a * a
+                            + (4 * (r - 1) ** 2 + 16 * c - 9) * a
+                            + 3 * r * (4 * r - 7) + 15 * c
+                            + (u - j) * (2 * r - 1) * (2 * a + 3)
+                        )
+                        assert direct[0] == beta_moment(r, a + 2) * Fraction(
+                            n_plus, (2 * r - 1) * (2 * a + 3)
+                        )
+                    if c or r == 0 or r >= 2:
+                        assert direct[0] >= 0
+                    if c or a or r == 0 or r >= 3 or u >= 3:
+                        assert direct[1] >= 0
                     checks += 1
+    return checks
+
+
+def check_shell_compensation(max_parameter: int) -> int:
+    checks = 0
+    for a in range(max_parameter + 1):
+        for u in range(1, max_parameter + 1):
+            u0 = monomial_endpoint_values(a_count=a, c_count=0, u_count=u, j=0)[0]
+            u1 = monomial_endpoint_values(a_count=a, c_count=0, u_count=u, j=1)[0]
+            numerator = (
+                4 * a**3 + (17 + 2 * u) * a * a
+                + (2 * u * (u - 1) + 15) * a + 3 * u * (u - 1)
+            )
+            paired = beta_moment(0, a + 2) * Fraction(numerator, (a + 3) * (2 * a + 3))
+            assert u0 + 2 * u * u1 == paired and paired >= 0
+            checks += 1
+    for u, expected in (
+        (1, (Fraction(1, 4), Fraction(-1, 8))),
+        (2, (Fraction(1, 2), Fraction(0), Fraction(-1, 32))),
+    ):
+        values = tuple(
+            monomial_endpoint_values(a_count=0, c_count=0, u_count=u, j=j)[1]
+            for j in range(u + 1)
+        )
+        assert values == expected
+        for leaves in range(u + 1):
+            coefficients = multiply(power((1, 2), leaves), power((1, 1), u - leaves))
+            assert coefficients[1] <= 2 * u
+            if u == 2:
+                assert coefficients[2] <= 4
+            assert sum(value * coefficient for value, coefficient in zip(values, coefficients)) >= 0
     return checks
 
 
@@ -376,6 +433,7 @@ def main() -> None:
     assert args.max_m >= 2
 
     beta_checks = check_beta_formulas(args.max_parameter)
+    shell_checks = check_shell_compensation(args.max_parameter)
     cone_checks, minimum_plus, minimum_minus = check_extreme_cone(args.max_count)
     tree_checks, minimum_kappa, minimum_eta = check_actual_trees(args.max_m)
 
@@ -387,6 +445,9 @@ def main() -> None:
             "the unbounded beta sign argument."
         ),
         "beta_formula_checks": beta_checks,
+        "numerator_regrouping_checks": beta_checks,
+        "plus_shell_compensation_checks": shell_checks,
+        "minus_shell_exceptional_multiplicity_checks": 5,
         "beta_parameter_max": args.max_parameter,
         "extreme_cone_multisets_checked": cone_checks,
         "extreme_type_count_max": args.max_count,

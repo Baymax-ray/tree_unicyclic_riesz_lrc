@@ -9,8 +9,9 @@ authors:
     email: baymin@bu.edu
     orcid: "https://orcid.org/0009-0006-9100-0445"
 license: CC-BY-4.0
-version: 1.0.0
-date-released: 2026-08-26
+repository-code: "https://github.com/Baymax-ray/tree_unicyclic_riesz_lrc"
+version: 1.0.4
+date-released: 2026-09-03
 keywords:
   - Lonely Runner Conjecture
   - Riesz products

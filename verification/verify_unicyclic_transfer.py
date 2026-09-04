@@ -430,6 +430,29 @@ def transfer_audit(core: nx.Graph) -> dict[str, Fraction | int]:
     }
 
 
+def worked_triangle_leaf_example() -> dict[str, object]:
+    core = nx.Graph([(0, 1), (0, 2), (0, 3), (1, 2)])
+    speeds = sorted([8**i for i in range(4)] + [abs(8**i - 8**j) for i, j in core.edges()])
+    assert speeds == [1, 7, 8, 56, 63, 64, 511, 512]
+    flow, histogram = flow_polynomial(core)
+    assert flow == (1, 0, 0, -10, 10, -4, 8, -6)
+    speed_histogram = Counter()
+    for signs in itertools.product((-1, 0, 1), repeat=len(speeds)):
+        if sum(sign * speed for sign, speed in zip(signs, speeds)) == 0:
+            speed_histogram[sum(sign != 0 for sign in signs)] += 1
+    assert speed_histogram == histogram
+    transfer = transfer_audit(core)
+    assert transfer["transfer_A"] == Fraction(21, 64)
+    assert transfer["transfer_R"] == Fraction(93, 64)
+    gamma = tuple(fourier_coefficient((Fraction(1), Fraction(-1, 2), Fraction(-1, 2)), j) for j in range(3))
+    assert gamma == (Fraction(3, 4), Fraction(-1, 4), Fraction(-1, 8))
+    return {
+        "speeds": speeds, "X_H_coefficients": flow,
+        "signed_relations": sum(histogram.values()),
+        "A": "21/64", "R": "93/64", "rho": "31/7",
+    }
+
+
 def tree_size(tree: Tree) -> int:
     return 1 + sum(tree_size(child) for child in tree)
 
@@ -799,6 +822,7 @@ def run() -> dict[str, object]:
             "total_exact_relations_across_checked_cores": total_relations,
         },
         "triangle_three_boundary_summary": triangle_boundary,
+        "worked_triangle_leaf_example": worked_triangle_leaf_example(),
         "obstruction_regression_summary": obstruction_regressions,
         "limitations": [
             "Finite exact checks do not prove open-wedge positivity for arbitrary unicyclic cores.",

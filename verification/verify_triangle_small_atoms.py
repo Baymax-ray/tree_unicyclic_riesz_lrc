@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Independent exact checks for the generalized mixed triangle atom.
+"""Exact small-minus certificates for the generalized mixed triangle atom.
 
-The promoted result is deliberately bounded to two all-size subtheorems:
-one genuine minus component with arbitrary effective plus counts and Boolean
-mask, and the full Boolean mask at effective count (1,1,1) with arbitrary
-positive total minus count.  The full multi-minus atom remains a conjecture.
+This module proves the all-size effective-plus cones for genuine-minus
+totals 1 through 8 and the k=(1,1,1) full-mask family. The conditional tails
+and finite residual in verify_triangle_mixed_closure.py complete the general
+multi-minus theorem; bounded scans here are regression checks only.
 """
 
 from __future__ import annotations
@@ -113,7 +113,15 @@ def forward_difference_coefficients(
 
 
 def verify_degree_bound(evaluator, degrees: tuple[int, ...]) -> None:
-    """Check every top+1 difference on the complete complementary grid."""
+    """Regression check, not the source of the a priori degree bound.
+
+    Clearing prod_i nu_i(nu_i+1) and each selected (2k_i-1) gives degree
+    at most 3 in an unselected k_i and 4 in a selected k_i. These bounds
+    follow directly from the quadratic moment numerators and affine
+    charges. Ordered-chamber substitution adds the affected degrees.
+    The complete grid with those proven bounds determines the polynomial;
+    the additional zero differences merely audit its implementation.
+    """
 
     dimensions = len(degrees)
     for axis, degree in enumerate(degrees):
@@ -799,6 +807,21 @@ def raw_atom(minus: Triple, plus: Triple, selection: Triple) -> Fraction:
 
 
 def verify_normalization_crosscheck(max_total: int = 7):
+    # Regression states distinguish raw integrals, probability-normalized
+    # atoms, and the incorrect formula that omits the predecessor mass.
+    minus, plus = (0, 0, 1), (1, 1, 1)
+    area, slack = normalized_quantities(minus, plus)
+    naive = slack
+    for index in range(3):
+        previous = tuple(plus[i] - (i == index) for i in range(3))
+        naive += area - normalized_quantities(minus, previous)[0]
+    assert naive == Fraction(127, 48)
+    assert normalized_atom(minus, plus, (1, 1, 1)) == 0
+    minus = (3, 3, 3)
+    raw = raw_atom(minus, plus, (1, 1, 1))
+    mass = raw_gzero_product(minus, plus)
+    assert raw == Fraction(3213, 4096) and mass == Fraction(343, 512)
+    assert raw / mass == normalized_atom(minus, plus, (1, 1, 1)) == Fraction(459, 392)
     checked = 0
     for total in range(1, max_total + 1):
         for values in weak_compositions(total, 6):
@@ -814,7 +837,13 @@ def verify_normalization_crosscheck(max_total: int = 7):
                 right = normalized_atom(minus, plus, mask)
                 assert left == right
                 checked += 1
-    return {"status": "PASS", "states_checked": checked, "max_total": max_total}
+    return {
+        "status": "PASS", "states_checked": checked, "max_total": max_total,
+        "mass_ratio": "Z(a,k-1)/Z(a,k)=(a+k+1)/(2k-1)",
+        "zero_orbit_correct_atom": "0", "omitted_mass_ratio_value": str(naive),
+        "raw_regression_atom": str(raw), "common_mass": str(mass),
+        "normalized_regression_atom": str(raw / mass),
+    }
 
 
 def bounded_generalized_atom_scan(max_total: int = 12):

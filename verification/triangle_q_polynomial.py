@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Independent exact evaluator for the triangle lower atom ``Q_I``.
+"""Derivative-based exact cross-check for the triangle lower atom ``Q_I``.
 
 This implementation constructs the selected-coordinate derivatives directly
-from normalized Jacobi moments.  It is intentionally independent of the
-polynomial-chart generator used by the primary residual verifier.
+from normalized Jacobi moments. It shares area and slack with the primary
+route, so it is not a fully independent evaluator. The standalone mixed
+closure verifier separately reconstructs those quantities from the kernel.
 """
 
 from __future__ import annotations

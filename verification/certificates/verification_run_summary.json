@@ -6,17 +6,19 @@
     {
       "name": "tree message cone",
       "command": "python -X utf8 verify_tree_message.py --max-m 13 --output certificates/tree_message_summary.json",
-      "elapsed_seconds": 23.322,
+      "elapsed_seconds": 25.639,
       "expected_markers": [
         "\"status\": \"PASS\"",
-        "\"rooted_trees_checked\": 20299"
+        "\"rooted_trees_checked\": 20299",
+        "\"plus_shell_compensation_checks\": 156",
+        "\"minus_shell_exceptional_multiplicity_checks\": 5"
       ],
       "status": "PASS"
     },
     {
       "name": "tree finite thresholds",
       "command": "python -X utf8 tree_message_core.py --max-m 13 --output certificates/tree_threshold_summary.json",
-      "elapsed_seconds": 5.173,
+      "elapsed_seconds": 5.183,
       "expected_markers": [
         "\"minimum_A_over_D\": \"305/10331\"",
         "\"minimum_A_over_D\": \"47/1720\""
@@ -26,17 +28,18 @@
     {
       "name": "unicyclic transfer identities",
       "command": "python -X utf8 verify_unicyclic_transfer.py --output certificates/unicyclic_transfer_summary.json",
-      "elapsed_seconds": 21.48,
+      "elapsed_seconds": 25.273,
       "expected_markers": [
         "\"status\": \"PASS\"",
-        "\"cycle_transfer_A_R_equals_direct_flow\": 8"
+        "\"cycle_transfer_A_R_equals_direct_flow\": 8",
+        "\"rho\": \"31/7\""
       ],
       "status": "PASS"
     },
     {
       "name": "uniform all-unicyclic bound",
       "command": "python -X utf8 verify_unicyclic_linear.py --output certificates/unicyclic_linear_summary.json",
-      "elapsed_seconds": 12.843,
+      "elapsed_seconds": 14.306,
       "expected_markers": [
         "\"status\": \"PASS\"",
         "\"first_integer_core_size_certified_by_this_comparison\": 27"
@@ -46,10 +49,12 @@
     {
       "name": "triangle boundary reduction",
       "command": "python -X utf8 verify_triangle_boundary.py --output certificates/triangle_boundary_summary.json",
-      "elapsed_seconds": 29.401,
+      "elapsed_seconds": 34.446,
       "expected_markers": [
         "\"overall_status\": \"PASS\"",
         "\"canonical_configurations_checked\": 9045",
+        "\"reduced_canonical_configurations_checked\": 2134",
+        "\"total_empty_mask_residue_checked\": 24",
         "\"minimum_slack\": \"69/256\""
       ],
       "status": "PASS"
@@ -57,17 +62,19 @@
     {
       "name": "triangle small-minus Newton theorem",
       "command": "python -X utf8 verify_triangle_small_atoms.py --output certificates/triangle_small_atoms_summary.json --scan-total 12",
-      "elapsed_seconds": 354.639,
+      "elapsed_seconds": 372.092,
       "expected_markers": [
         "\"overall_status\": \"PASS\"",
-        "\"statement\": \"T_a(k,j)>=0 for sum(a)=1"
+        "\"statement\": \"T_a(k,j)>=0 for sum(a)=1",
+        "\"omitted_mass_ratio_value\": \"127/48\"",
+        "\"common_mass\": \"343/512\""
       ],
       "status": "PASS"
     },
     {
       "name": "triangle mixed closure",
       "command": "python -X utf8 verify_triangle_mixed_closure.py",
-      "elapsed_seconds": 214.45,
+      "elapsed_seconds": 203.823,
       "expected_markers": [
         "PASS_TRIANGLE_MIXED_CLOSURE",
         "\"states_checked\": 250957",
@@ -80,10 +87,14 @@
     {
       "name": "triangle mixed closure independent",
       "command": "python -X utf8 verify_triangle_mixed_closure_independent.py",
-      "elapsed_seconds": 117.139,
+      "elapsed_seconds": 32.251,
       "expected_markers": [
         "PASS_TRIANGLE_MIXED_CLOSURE_INDEPENDENT",
-        "\"labeled_states_covered\": 215118",
+        "\"area_slack_states\": 729",
+        "\"Q_crosschecks\": 3375",
+        "\"states_evaluated\": 253438",
+        "\"labeled_states_covered\": 360997",
+        "\"closed_count_formula\": 107559",
         "\"minimum\": \"2773/3920\""
       ],
       "status": "PASS"
@@ -91,10 +102,12 @@
     {
       "name": "even-cycle all-size certificates",
       "command": "python -X utf8 verify_even_cycle.py",
-      "elapsed_seconds": 3.757,
+      "elapsed_seconds": 3.976,
       "expected_markers": [
+        "local_basis_and_scalar_normalization_checks=120",
         "newton_certificate_families=73",
         "newton_nonzero_coefficients=595",
+        "newton_prior_degree_bounds=(3,4)",
         "PASS_EVEN_CYCLE_SHARP_BOUNDARY"
       ],
       "status": "PASS"
@@ -102,7 +115,7 @@
     {
       "name": "odd-frontier exact identities",
       "command": "python -X utf8 verify_odd_frontier.py",
-      "elapsed_seconds": 0.085,
+      "elapsed_seconds": 0.082,
       "expected_markers": [
         "coefficient_diagonal_telescope_checks=60",
         "R1_minus_R2=274844/2329965",
@@ -111,5 +124,5 @@
       "status": "PASS"
     }
   ],
-  "total_elapsed_seconds": 782.305
+  "total_elapsed_seconds": 717.085
 }

@@ -1,4 +1,11 @@
 {
+  "independent_kernel_audit": {
+    "area_slack_states": 729,
+    "Q_crosschecks": 3375,
+    "decisive_evaluator": "ordinary moments, cycle kernel, and direct derivatives",
+    "shared_infrastructure": "Fraction arithmetic, compositions, and analytic reductions",
+    "reference_calls": "cross-checks only; no primary area/slack in finite sign decisions"
+  },
   "single_zero_plus": {
     "identity_grid_points": 80,
     "degree_bounds": [
@@ -32,6 +39,7 @@
       "analytic_tail_starts_at_total": 18,
       "states": 8400,
       "combinatorial_expected_states": 8400,
+      "closed_count_formula": 8400,
       "support_orbit_multiplicity": 1,
       "labeled_states_covered": 8400,
       "minimum": "459/392",
@@ -76,6 +84,7 @@
       "analytic_tail_starts_at_total": 19,
       "states": 14532,
       "combinatorial_expected_states": 14532,
+      "closed_count_formula": 14532,
       "support_orbit_multiplicity": 1,
       "labeled_states_covered": 14532,
       "minimum": "6793/4032",
@@ -119,6 +128,7 @@
       "analytic_tail_starts_at_total": 27,
       "states": 87108,
       "combinatorial_expected_states": 87108,
+      "closed_count_formula": 87108,
       "support_orbit_multiplicity": 1,
       "labeled_states_covered": 87108,
       "minimum": "31909/33124",
@@ -164,6 +174,7 @@
       "analytic_tail_starts_at_total": 20,
       "states": 23694,
       "combinatorial_expected_states": 23694,
+      "closed_count_formula": 23694,
       "support_orbit_multiplicity": 1,
       "labeled_states_covered": 23694,
       "minimum": "157/72",
@@ -208,6 +219,7 @@
       "analytic_tail_starts_at_total": 28,
       "states": 107559,
       "combinatorial_expected_states": 107559,
+      "closed_count_formula": 107559,
       "support_orbit_multiplicity": 2,
       "labeled_states_covered": 215118,
       "minimum": "204677/174720",
@@ -251,6 +263,7 @@
       "analytic_tail_starts_at_total": 24,
       "states": 12145,
       "combinatorial_expected_states": 12145,
+      "closed_count_formula": 12145,
       "support_orbit_multiplicity": 1,
       "labeled_states_covered": 12145,
       "minimum": "2773/3920",
@@ -291,6 +304,10 @@
     "J2_one_zero": "(M+C)/3-37/4; total >= 28",
     "J2_both_zero": "(M+C)/3-8; total >= 24"
   },
-  "status": "PASS_TRIANGLE_MIXED_CLOSURE_INDEPENDENT"
+  "status": "PASS_TRIANGLE_MIXED_CLOSURE_INDEPENDENT",
+  "residual_totals": {
+    "states_evaluated": 253438,
+    "labeled_states_covered": 360997
+  }
 }
 PASS_TRIANGLE_MIXED_CLOSURE_INDEPENDENT

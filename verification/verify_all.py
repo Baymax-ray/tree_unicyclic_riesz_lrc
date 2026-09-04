@@ -20,7 +20,7 @@ CHECKS = (
     (
         "tree message cone",
         ["verify_tree_message.py", "--max-m", "13", "--output", "certificates/tree_message_summary.json"],
-        ['"status": "PASS"', '"rooted_trees_checked": 20299'],
+        ['"status": "PASS"', '"rooted_trees_checked": 20299', '"plus_shell_compensation_checks": 156', '"minus_shell_exceptional_multiplicity_checks": 5'],
     ),
     (
         "tree finite thresholds",
@@ -30,7 +30,7 @@ CHECKS = (
     (
         "unicyclic transfer identities",
         ["verify_unicyclic_transfer.py", "--output", "certificates/unicyclic_transfer_summary.json"],
-        ['"status": "PASS"', '"cycle_transfer_A_R_equals_direct_flow": 8'],
+        ['"status": "PASS"', '"cycle_transfer_A_R_equals_direct_flow": 8', '"rho": "31/7"'],
     ),
     (
         "uniform all-unicyclic bound",
@@ -40,12 +40,12 @@ CHECKS = (
     (
         "triangle boundary reduction",
         ["verify_triangle_boundary.py", "--output", "certificates/triangle_boundary_summary.json"],
-        ['"overall_status": "PASS"', '"canonical_configurations_checked": 9045', '"minimum_slack": "69/256"'],
+        ['"overall_status": "PASS"', '"canonical_configurations_checked": 9045', '"reduced_canonical_configurations_checked": 2134', '"total_empty_mask_residue_checked": 24', '"minimum_slack": "69/256"'],
     ),
     (
         "triangle small-minus Newton theorem",
         ["verify_triangle_small_atoms.py", "--output", "certificates/triangle_small_atoms_summary.json", "--scan-total", "12"],
-        ['"overall_status": "PASS"', '"statement": "T_a(k,j)>=0 for sum(a)=1'],
+        ['"overall_status": "PASS"', '"statement": "T_a(k,j)>=0 for sum(a)=1', '"omitted_mass_ratio_value": "127/48"', '"common_mass": "343/512"'],
     ),
     (
         "triangle mixed closure",
@@ -55,12 +55,12 @@ CHECKS = (
     (
         "triangle mixed closure independent",
         ["verify_triangle_mixed_closure_independent.py"],
-        ["PASS_TRIANGLE_MIXED_CLOSURE_INDEPENDENT", '"labeled_states_covered": 215118', '"minimum": "2773/3920"'],
+        ["PASS_TRIANGLE_MIXED_CLOSURE_INDEPENDENT", '"area_slack_states": 729', '"Q_crosschecks": 3375', '"states_evaluated": 253438', '"labeled_states_covered": 360997', '"closed_count_formula": 107559', '"minimum": "2773/3920"'],
     ),
     (
         "even-cycle all-size certificates",
         ["verify_even_cycle.py"],
-        ["newton_certificate_families=73", "newton_nonzero_coefficients=595", "PASS_EVEN_CYCLE_SHARP_BOUNDARY"],
+        ["local_basis_and_scalar_normalization_checks=120", "newton_certificate_families=73", "newton_nonzero_coefficients=595", "newton_prior_degree_bounds=(3,4)", "PASS_EVEN_CYCLE_SHARP_BOUNDARY"],
     ),
     (
         "odd-frontier exact identities",
@@ -76,6 +76,7 @@ def run_check(name: str, arguments: list[str], expected: list[str]) -> dict[str,
     started = time.perf_counter()
     environment = os.environ.copy()
     environment["PYTHONUTF8"] = "1"
+    environment["PYTHONDONTWRITEBYTECODE"] = "1"
     completed = subprocess.run(
         command,
         cwd=ROOT,

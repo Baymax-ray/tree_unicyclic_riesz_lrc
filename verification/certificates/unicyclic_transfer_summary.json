@@ -43,6 +43,32 @@
       "NNN": "30"
     }
   },
+  "worked_triangle_leaf_example": {
+    "speeds": [
+      1,
+      7,
+      8,
+      56,
+      63,
+      64,
+      511,
+      512
+    ],
+    "X_H_coefficients": [
+      1,
+      0,
+      0,
+      -10,
+      10,
+      -4,
+      8,
+      -6
+    ],
+    "signed_relations": 39,
+    "A": "21/64",
+    "R": "93/64",
+    "rho": "31/7"
+  },
   "obstruction_regression_summary": {
     "simplicial_leaf_extension": {
       "old_rho": "205/109",

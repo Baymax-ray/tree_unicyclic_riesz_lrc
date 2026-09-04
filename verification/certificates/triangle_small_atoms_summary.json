@@ -4,7 +4,13 @@
   "normalization_crosscheck": {
     "status": "PASS",
     "states_checked": 5509,
-    "max_total": 7
+    "max_total": 7,
+    "mass_ratio": "Z(a,k-1)/Z(a,k)=(a+k+1)/(2k-1)",
+    "zero_orbit_correct_atom": "0",
+    "omitted_mass_ratio_value": "127/48",
+    "raw_regression_atom": "3213/4096",
+    "common_mass": "343/512",
+    "normalized_regression_atom": "459/392"
   },
   "one_minus_all_size_theorem": {
     "status": "PASS",

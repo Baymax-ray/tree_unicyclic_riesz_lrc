@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Exact transition-shell algebra for the open odd-cycle frontier."""
+"""Exact transition-shell algebra for odd-cycle words.
+
+The positive-state subclass is not a proved reduction of every odd core.
+"""
 
 from __future__ import annotations
 
@@ -79,7 +82,7 @@ def transition_layers(rows):
 
 
 def positive_state(a_count: int, c_count: int, selected: bool) -> bool:
-    """Recognize the entrywise-positive local charge cone."""
+    """Filter the positive local charge cone; do not reduce excluded states."""
 
     if (
         not a_count + c_count
